@@ -42,7 +42,7 @@ If you ever want to be truly happy in this lifetime, you have to recognize that 
 
 Nothing’s going to change until you take deliberate and committed action to change it.
 
-The Addiction Cycle, with four terms—*preoccupation, ritualization, acting out,* and *shame &amp; despair*
+The Addiction Cycle, with four terms—*preoccupation, ritualization, acting out,* and *shame & despair*
 
 CELIBACY/ABSTINENCE CONTRACT
 
@@ -83,13 +83,11 @@ To survive painful beliefs and feelings, we often mask them with anger. That way
 
 The payoff of anger is mastery, control, or power.
 
-So the anger makes you feel better and one up. And when you use sex to restore power or feel better about yourself in
-a similar way, this is what’s known as eroticized rage.
+So the anger makes you feel better and one up. And when you use sex to restore power or feel better about yourself in a similar way, this is what’s known as eroticized rage.
 
 Being overcontrolled as a child sets you up to lie as an adult.
 
-So the theory of sex addiction is that when you feel out of control or disempowered, you sneak around and act out sexually to reestablish
-control and regain your sense of self.
+So the theory of sex addiction is that when you feel out of control or disempowered, you sneak around and act out sexually to reestablish control and regain your sense of self.
 
 Intimacy is sharing your reality with someone else and knowing you’re safe, and them being able to share their reality with you and also be safe.
 
@@ -104,22 +102,17 @@ When I see another woman, for example, I just tell myself, Bright red apple, wro
 5\. So does she.
 6\. Thus the problem.
 
-We can’t just keep waiting for lightning to strike every time we need fire. We have to make fire ourselves.’ They
-probably thought he was crazy, rubbing rocks and sticks together. Today they’d diagnose him as obsessive-compulsive. But then he gave
-them fire, and all of a sudden everyone was doing it. You can’t get anywhere as a civilization without that kind of original thinking and focus. It’s people with compulsive behaviors who change the world.”
+We can’t just keep waiting for lightning to strike every time we need fire. We have to make fire ourselves. They probably thought he was crazy, rubbing rocks and sticks together. Today they’d diagnose him as obsessive-compulsive. But then he gave them fire, and all of a sudden everyone was doing it. You can’t get anywhere as a civilization without that kind of original thinking and focus. It’s people with compulsive behaviors who change the world.
 
 A lot of times, people in a family think it’s just one person who causes all the trouble. But a family is a system, and a sick person is the product of a sick system.
 
 Fine stands for fucked up, insecure, neurotic, and emotional.
 
-They say here that there are three ways of raising children. The first is functional bonding, in which the parents or primary caregivers
-love, nurture, affirm set healthy limits with, and take care of the needs of the child. 
+They say here that there are three ways of raising children. The first is functional bonding, in which the parents or primary caregivers love, nurture, affirm set healthy limits with, and take care of the needs of the child. 
 
 This creates a child who has healthy, secure self-esteem and relationships.
 
-But then there’s neglect, when a caregiver abandons, is detached from, or doesn’t appropriately nurture the child. This can range from a
-parent who isn’t physically present, to a parent who is physically present but emotionally distant, to a parent who doesn’t provide adequate care or safety, to a parent lost in a work, sex, gambling, alcohol, or other addiction. If you grew up feeling unwanted by or
-unimportant to a parent, this is a sign that neglect likely occurred.
+But then there’s neglect, when a caregiver abandons, is detached from, or doesn’t appropriately nurture the child. This can range from a parent who isn’t physically present, to a parent who is physically present but emotionally distant, to a parent who doesn’t provide adequate care or safety, to a parent lost in a work, sex, gambling, alcohol, or other addiction. If you grew up feeling unwanted by or unimportant to a parent, this is a sign that neglect likely occurred.
 
 This creates wounded children, who are often depressed and indecisive, see themselves as flawed and less valuable than others, and feel they can’t face the world alone. In relationships, they tend to have what’s called anxious attachment. They may feel like they’re not enough for their partners.
 

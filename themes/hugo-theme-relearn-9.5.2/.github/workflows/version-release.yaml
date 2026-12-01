@@ -1,0 +1,266 @@
+name: version-release
+
+# On main this performs a full release.
+#
+# On any other branch it runs everything that is safe to repeat - tests,
+# documentation build, artifact upload - and skips every step that changes
+# something outside the run. The built site is uploaded as an artifact either
+# way, so a release can be rehearsed and its output inspected before it is made
+# for real.
+
+on:
+  workflow_dispatch:
+    inputs:
+      milestone:
+        description: 'Milestone for this release (required on main, ignored elsewhere)'
+        required: false
+
+jobs:
+  # A release must not happen on a red suite.
+  test:
+    name: Run tests
+    uses: ./.github/workflows/test-execution.yaml
+
+  release:
+    name: Run release
+    needs: test
+    runs-on: ubuntu-latest
+    # Declared per job rather than per workflow, so the signing grants below
+    # reach `attest` and nothing else.
+    permissions:
+      contents: write
+      issues: write
+    # `success` when the release steps ran through, `skipped` on every branch
+    # but main, `failure` if they broke off part way. It gates `asset` and
+    # `attest` below, and is the outcome of the release step rather than of
+    # this job: the job carries the site build and deployment too, and those
+    # run after the release is already published.
+    outputs:
+      created: ${{ steps.create.outcome }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+          submodules: true  # Fetch Hugo themes (true OR recursive)
+          # fetch-depth: 0   # Fetch all history for .GitInfo and .Lastmod - not necessary for this repo
+
+      # Owns the branch rule: `success` only on main with a releasable
+      # milestone, `skipped` on any other branch, and a non-zero exit when the
+      # milestone is not releasable. Nothing below needs to know about
+      # branches - it all keys off this one outcome.
+      - name: Check milestone
+        id: check
+        uses: ./.github/actions/check-milestone
+        with:
+          milestone: ${{ github.event.inputs.milestone }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create release
+        id: create
+        if: ${{ steps.check.outputs.outcome == 'success' }}
+        uses: ./.github/actions/release-milestone
+        with:
+          milestone: ${{ github.event.inputs.milestone }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # We need to deploy the site again to show the updated changelog
+      - name: Build site
+        uses: ./.github/actions/build-site
+
+      # build-site writes outside the workspace; stage it somewhere predictable
+      # rather than relying on the uploader to accept a path above the root.
+      #
+      # These two steps come before the deployment so that a failed deploy
+      # still leaves an artifact to inspect. They are continue-on-error
+      # because the reverse must not hold: steps carry an implicit success(),
+      # so without it a flaky upload would skip the deployment - and by this
+      # point the release is already tagged, committed and published, so that
+      # would strand a completed release behind a stale site.
+      - name: Stage the built site artifact
+        continue-on-error: true
+        shell: bash
+        run: cp -r "${GITHUB_WORKSPACE}/../public" "${RUNNER_TEMP}/site"
+
+      # The workflow name keeps archives from the two publishing workflows
+      # apart on disk. The run number is the value shown in the Actions UI;
+      # the run id is the one in the run's URL, so an archive can be traced
+      # straight back to github.com/.../actions/runs/<run id>.
+      - name: Upload the built site artifact
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ github.workflow }}-${{ github.run_number }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/site
+          retention-days: 30
+
+      # No condition needed: deploy-site publishes from main and nowhere else.
+      - name: Deploy site
+        uses: ./.github/actions/deploy-site
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+
+  # The SBOM rides along as a release asset so it can be fetched by version
+  # without cloning - `releases/latest/download/sbom.cdx.json` above all, which
+  # the documentation hands out. It is committed in the repository too, but a
+  # raw URL there is not something a consumer discovers.
+  asset:
+    name: Attach SBOM
+    needs: release
+    # `always()` for the reasons given at `attest` below.
+    if: ${{ always() && needs.release.outputs.created == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.milestone }}
+
+      # Retried, because the realistic failure here is a transient 5xx from the
+      # upload endpoint rather than anything wrong with the release. `--clobber`
+      # is what keeps both a retry and a re-run of this job idempotent.
+      #
+      # The other way to fail here is a tolerated `Publish release` failure,
+      # which leaves `created` at `success` with no release to upload to. The
+      # message names both repairs rather than asking the API which one applies:
+      # an API that has just refused every upload is no more likely to answer
+      # that, and a wrong answer sends the maintainer to the wrong repair.
+      - name: Attach the SBOM
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MILESTONE: ${{ github.event.inputs.milestone }}
+        run: |
+          for attempt in 1 2 3; do
+            if [ "$attempt" -gt 1 ]; then
+              sleep $(( (attempt - 1) * 5 ))
+            fi
+            if gh release upload "$MILESTONE" sbom.cdx.json --clobber; then
+              exit 0
+            fi
+            echo "attempt $attempt failed"
+          done
+          echo "::error::could not attach sbom.cdx.json to release $MILESTONE"
+          echo "If Publish release failed in the release job, create the release for tag"
+          echo "$MILESTONE first. Then re-run this job, or attach the file by hand with:"
+          echo "  gh release upload $MILESTONE sbom.cdx.json --clobber"
+          exit 1
+
+  # The release commit adds changelog pages to the documentation and changes
+  # its search index, so the file listings infra holds for the documentation
+  # no longer match main. The suite ran before that commit existed, and nothing
+  # else would bring infra up to date before the next scheduled run fails.
+  #
+  # Only the cases whose baseline is the documentation's file set are
+  # regenerated. A full update would also accept whatever else drifted since
+  # the last run - a new Hugo release, say - without anyone reading the diff.
+  #
+  # `GITHUB_TOKEN` cannot write to another repository, so infra is reached with
+  # a deploy key that has write access there and nowhere else.
+  baseline:
+    name: Update infra baselines
+    needs: release
+    # `always()` for the reasons given at `attest` below.
+    if: ${{ always() && needs.release.outputs.created == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      # The tag, as at `asset`: exactly the tree that was released.
+      - name: Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.milestone }}
+          path: theme
+
+      - name: Checkout infra
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}-infra
+          ref: main
+          path: infra
+          ssh-key: ${{ secrets.INFRA_DEPLOY_KEY }}
+
+      # The same Hugo the scheduled run uses, since that is the run the
+      # baseline has to satisfy.
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: latest
+          extended: true
+
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: infra/.nvmrc
+
+      # The browser Puppeteer's install script fetches is not needed to build.
+      - name: Install
+        shell: bash
+        working-directory: infra
+        run: npm ci --ignore-scripts
+
+      - name: Regenerate baselines
+        shell: bash
+        working-directory: infra
+        env:
+          RELEARN_THEME_DIR: ${{ github.workspace }}/theme
+          HUGO_BIN: hugo
+        run: |
+          npm run golden:update -- --hugo=latest --build=github
+          npm run golden:update -- --hugo=latest --build=theme-docs
+
+      # Infra is tagged with the release's version even if no baseline changed,
+      # so every release names the state of the suite it was tested against.
+      # Only the full version: nothing builds against infra by a floating tag.
+      - name: Push baselines
+        shell: bash
+        working-directory: infra
+        env:
+          MILESTONE: ${{ github.event.inputs.milestone }}
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "<>"
+          git add tests/expected/github tests/expected/theme-docs
+          if git diff --cached --quiet; then
+            echo "Baselines already match release $MILESTONE"
+          else
+            git commit --message "Release $MILESTONE"
+          fi
+          git tag --message "" "$MILESTONE"
+          if ! git push --atomic origin HEAD:main "refs/tags/$MILESTONE"; then
+            echo "::error::could not push the baselines for release $MILESTONE to infra"
+            echo "Check the INFRA_DEPLOY_KEY secret, then re-run this job, or update by hand"
+            echo "in the infra checkout with:"
+            echo "  npm run golden:update -- --build=github"
+            echo "  npm run golden:update -- --build=theme-docs"
+            echo "  git commit --message \"Release $MILESTONE\""
+            echo "  git tag --message \"\" \"$MILESTONE\""
+            echo "  git push --atomic origin main \"refs/tags/$MILESTONE\""
+            exit 1
+          fi
+
+  attest:
+    name: Attest SBOM
+    needs: release
+    if: ${{ always() && needs.release.outputs.created == 'success' }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      # The tag rather than the workspace the release job left behind: it is the
+      # same copy either way, and taking it from the tag says which bytes are
+      # being vouched for.
+      - name: Checkout release tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.milestone }}
+
+      - name: Attest SBOM
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: sbom.cdx.json

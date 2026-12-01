@@ -45,8 +45,7 @@ Role in depression and anxiety
 
 Positively linked to panic attacks,
 
-Users may feel more alert, the experience is simply one of increased sensory and motor activity (dilated pupils, increased heart rate, and
-higher blood pressure). The quality of thought and recall is improved no more than the quality of music is improved when played at a higher volume or speed.
+Users may feel more alert, the experience is simply one of increased sensory and motor activity (dilated pupils, increased heart rate, and higher blood pressure). The quality of thought and recall is improved no more than the quality of music is improved when played at a higher volume or speed.
 
 Caffeine actually *decreases* overall mental acuity.
 

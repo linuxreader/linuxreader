@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <meta name="generator" content="Hugo 0.166.0">
-    <meta name="generator" content="Relearn 9.0.3">
+    <meta name="generator" content="Hugo 0.171.0">
+    <meta name="generator" content="Relearn 9.5.2">
     <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
     <meta name="description" content="12 Implementing Container Networking Concepts Container network isolation leverages network namespaces to provide separate network stacks for each container.[]{.sentence-end} Without a container runtime, managing network interfaces across multiple namespaces would be complex.[]{.sentence-end} Podman provides flexible network management that allows users to customize how containers communicate with external and other containers inside the same host.">
     <meta name="author" content="">
@@ -19,75 +19,53 @@
     <meta itemprop="wordCount" content="8564">
     <title></title>
     <link href="/containers/containernetworking/index.md" rel="alternate" type="text/markdown" title="">
-    <link href="/images/favicon.svg?1794050433" rel="icon" type="image/svg+xml">
-    <link href="/css/auto-complete/auto-complete.min.css?1794050433" rel="stylesheet">
-    <script src="/js/auto-complete/auto-complete.min.js?1794050433" defer></script>
-    <script src="/js/search-lunr.min.js?1794050433" defer></script>
-    <script src="/js/search.min.js?1794050433" defer></script>
-    <script>
-      window.relearn = window.relearn || {};
-      window.relearn.index_js_url="/searchindex.en.js?1794050433";
-    </script>
-    <script src="/js/lunr/lunr.min.js?1794050433" defer></script>
-    <script src="/js/lunr/lunr.stemmer.support.min.js?1794050433" defer></script>
-    <script src="/js/lunr/lunr.multi.min.js?1794050433" defer></script>
-    <script src="/js/lunr/lunr.en.min.js?1794050433" defer></script>
-    <script>
-      window.relearn = window.relearn || {};
-      window.relearn.contentLangs=['en'];
-    </script>
-    <link href="/fonts/fontawesome/css/all.min.css?1794050433" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1794050433" rel="stylesheet"></noscript>
-    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1794050433" rel="stylesheet">
-    <link href="/css/theme.min.css?1794050433" rel="stylesheet">
-    <link href="/css/format-html.min.css?1794050433" rel="stylesheet" id="R-format-style">
-    <script>
-      window.relearn = window.relearn || {};
-      // configuration
-      window.relearn.min = `.min`;
-      window.relearn.path='\/containers\/containernetworking\/';
-      window.relearn.relBasePath='..\/..';
-      window.relearn.relBaseUri='..\/..';
-      window.relearn.absBaseUri='https:\/\/www.linuxreader.com';
-      window.relearn.disableInlineCopyToClipboard=false;
-      window.relearn.enableBlockCodeWrap=true;
-      // translations
-      window.T_Copy_to_clipboard = `Copy text to clipboard`;
-      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
-      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
-      window.T_Reset_view = `Reset view`;
-      window.T_View_reset = `View reset!`;
-      window.T_No_results_found = `No results found for "{0}"`;
-      window.T_N_results_found = `{1} results found for "{0}"`;
-      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
-      // variant stuff
-      window.relearn.themevariants = [ 'oled' ];
-      window.relearn.customvariantprefix = "my-custom-";
-      window.relearn.changeVariant = function(variant) {
-        var oldVariant = document.documentElement.dataset.rThemeVariant;
-        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
-        document.documentElement.dataset.rThemeVariant = variant;
-        if (oldVariant != variant) {
-          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
-          window.relearn.markVariant();
-        }
+    <link href="/images/favicon.e8fd55b732483e3173b7866a03be903aebe8e9898ff32bbc1906bf08a0e04e02.svg" rel="icon" type="image/svg&#43;xml">
+    <link href="/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
+    <script src="/js/search.en.59a00d815c4b8482b720f386df03f0f3f848e06c31b89d0f8ca2adecdd176b80.js" defer></script>
+    <script type="application/json" id="R-search-config">{
+      "indexFile": "searchindex.en.min.184b309325ea5c8d7afec6a91241a75afacc7f6a4a4ab78f52edfe3d7fb3e515.js"
+    }</script>
+    <link href="/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet" media="print" class="R-async-style"><noscript><link href="/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet"></noscript>
+    <link href="/css/theme.min.975eff72de7fbe9b37e563b8c15c799aa6d474e4e5d8800ba0b559eee4d55ec6.css" rel="stylesheet">
+    <link href="/css/format-html.min.703fe84be75c06a1562a8aa4e570c2b7d9b24676430aa5d39a02ef2020843ab0.css" rel="stylesheet" id="R-format-style">
+    <script type="application/json" id="R-theme-config">{
+      "disableInlineCopyToClipboard": false,
+      "enableBlockCodeWrap": true,
+      "path": "/containers/containernetworking/",
+      "relBasePath": "../..",
+      "relBaseUri": "../..",
+      "themevariants": [
+        "oled"
+      ],
+      "translations": {
+        "Browser_unsupported_feature": "This browser doesn't support this feature",
+        "Change_sorting": "Change sorting",
+        "Close_graph": "Close enlarged graph",
+        "Copied_to_clipboard": "Text copied to clipboard!",
+        "Copy_to_clipboard": "Copy text to clipboard",
+        "Deleted_text_end": "End of deleted text",
+        "Deleted_text_start": "Start of deleted text",
+        "Enlarge_graph": "Enlarge graph",
+        "History_cleared": "History cleared",
+        "Inserted_text_end": "End of inserted text",
+        "Inserted_text_start": "Start of inserted text",
+        "Link_copied_to_clipboard": "Link copied to clipboard!",
+        "N_matches_on_page": "{1} matches for \"{0}\" on this page",
+        "N_results_found": "{1} results found for \"{0}\"",
+        "No_results_found": "No results found for \"{0}\"",
+        "Reset_sorting": "Reset sorting",
+        "Reset_view": "Reset view",
+        "Sort_key_ascending": "sorted at position {0}, ascending",
+        "Sort_key_descending": "sorted at position {0}, descending",
+        "Sortable_columns": "Column headers with buttons are sortable.",
+        "Sorted_by_ascending": "Sorted by \"{0}\", ascending",
+        "Sorted_by_descending": "Sorted by \"{0}\", descending",
+        "Sorting_reset": "Sorting reset!",
+        "Unsorted_by": "No longer sorted by \"{0}\"",
+        "View_reset": "View reset!"
       }
-      window.relearn.markVariant = function() {
-        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
-        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
-      }
-      window.relearn.initVariant = function() {
-        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
-        if( !variant ||
-            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
-            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
-          variant = window.relearn.themevariants[0];
-          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
-        }
-        document.documentElement.dataset.rThemeVariant = variant;
-      }
-      window.relearn.initVariant();
-      window.relearn.markVariant();
-    </script><script defer src="https://cloud.umami.is/script.js" data-website-id="d179743c-138a-4212-8906-28f70628ef95"></script>
+    }</script>
+    <script src="/js/theme-head.min.3d5e855473ebe261a3d36bcf4b28cc534a5118418b9af3fa701c68e623d21a06.js"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="d179743c-138a-4212-8906-28f70628ef95"></script>
 <style>
 :root {
     --MENU-S-width: 15rem;
@@ -122,20 +100,205 @@ code, kbd, pre, samp {
 
   </head>
   <body class="mobile-support html" data-origin="/containers/containernetworking/">
+    <a id="R-skiplink" href="#R-main">Skip to main content</a>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation"><a href="https://linuxreader.com">
+  <img src="/images/linuxreader.svg" alt="Linux Reader" >
+</a>
+
+        <search><form action="/search/" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Open search page" aria-label="Open search page"><i class="fas fa-fw fa-search" aria-hidden="true"></i></button>
+            <input data-search-input name="search-by" class="search-by" type="search" aria-label="Search" placeholder="Search..." title="Search (CTRL+ALT+f)">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search" aria-label="Clear search"><i class="fas fa-fw fa-times" aria-hidden="true" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <nav id="R-content-wrapper" class="highlightable" aria-label="Menu">
+        <div id="R-scrollbar" aria-hidden="true"><div id="R-scrollbar-thumb"></div></div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/contact/"><a class="padding" href="/contact/"><i class='fas fa-fw fa-envelope'></i> Contact<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/booknotes/"><a class="padding" href="/booknotes/"><i class='fas fa-fw fa-book'></i> Book Notes<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/now/"><a class="padding" href="/now/"><i class='fas fa-fw fa-clock'></i> Now<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="https://github.com/linuxreader"><a class="padding" href="https://github.com/linuxreader" rel="external" target="_blank"><i class='fab fa-fw fa-github'></i> GitHub<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="https://linkedin.com/in/linuxreader/"><a class="padding" href="https://linkedin.com/in/linuxreader/" rel="external" target="_blank"><i class='fab fa-fw fa-linkedin'></i> LinkedIn<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <div class="nav-title padding">Linux Reader</div>
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/ansible/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Ansible</span></label><a class="padding default-animation" href="/ansible/"><i class="fa-solid fa-robot"></i> Ansible<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/ansible/ansible-navigator/"><a class="padding" href="/ansible/ansible-navigator/">Ansible Navigator Setup Guide<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/install-ansible-using-uv/"><a class="padding" href="/ansible/install-ansible-using-uv/">How to Install Ansible Using uv<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/adhoccommands/"><a class="padding" href="/ansible/adhoccommands/">Ad Hoc Ansible Commands<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/ansible-config/"><a class="padding" href="/ansible/ansible-config/">Ansible Configuration File<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/inventory/"><a class="padding" href="/ansible/inventory/">Ansible Inventory and Ansible.cfg<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/playbooks/"><a class="padding" href="/ansible/playbooks/">Ansible Playbooks<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/roles/"><a class="padding" href="/ansible/roles/">Ansible Roles<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/ansible-vault/"><a class="padding" href="/ansible/ansible-vault/">Ansible Vault<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/awx-minikube-install/"><a class="padding" href="/ansible/awx-minikube-install/">AWX MiniKube Install<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/boot-process/"><a class="padding" href="/ansible/boot-process/">Boot Process<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/deploying-files/"><a class="padding" href="/ansible/deploying-files/">Deploying files<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/encrypted-passwords/"><a class="padding" href="/ansible/encrypted-passwords/">Encrypted passwords<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/handlers/"><a class="padding" href="/ansible/handlers/">Handlers<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/hostname-patterns/"><a class="padding" href="/ansible/hostname-patterns/">Host Name Patterns<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/include-and-import-files/"><a class="padding" href="/ansible/include-and-import-files/">Including and importing Files<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/jinja2/"><a class="padding" href="/ansible/jinja2/">Jinja2 templates<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/user-and-groups/"><a class="padding" href="/ansible/user-and-groups/">Manage Users and Groups with Ansible<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/packages-repos-and-subscriptions/"><a class="padding" href="/ansible/packages-repos-and-subscriptions/">Managing Packages, Repositories, and Subscriptions with Ansible<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/storage-partitions-and-lvm/"><a class="padding" href="/ansible/storage-partitions-and-lvm/">Managing Partitions and LVM<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/services/"><a class="padding" href="/ansible/services/">Managing Services with Ansible<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/optimize-ansible-processing/"><a class="padding" href="/ansible/optimize-ansible-processing/">Optimizing Ansible Processing<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/selinux/"><a class="padding" href="/ansible/selinux/">SeLinux File Properties<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/ssh-connections/"><a class="padding" href="/ansible/ssh-connections/">SSH Connections<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/tags/"><a class="padding" href="/ansible/tags/">Using Ansible Tags<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/filters/"><a class="padding" href="/ansible/filters/">Using Filters in Ansible<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/loops-and-items/"><a class="padding" href="/ansible/loops-and-items/">Using Loops and Items<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/modules-for-troubleshooting/"><a class="padding" href="/ansible/modules-for-troubleshooting/">Using Modules for Troubleshooting and Testing<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/variables/"><a class="padding" href="/ansible/variables/">Using Variables In Ansible<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/ansible/when/"><a class="padding" href="/ansible/when/">Using when to Run Tasks Conditionally<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/bash/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Bash</span></label><a class="padding default-animation" href="/bash/"><i class="fa-fw fas fa-code"></i> Bash<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/bash/bash-shell/"><a class="padding" href="/bash/bash-shell/">Bash<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/bash/shell-scripting/"><a class="padding" href="/bash/shell-scripting/">Shell Scripting<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/boot/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Boot</span></label><a class="padding default-animation" href="/boot/"><i class="fa-solid fa-hourglass-start"></i> Boot<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/boot/boot-process-grub2-kernel/"><a class="padding" href="/boot/boot-process-grub2-kernel/">Boot Process, Grub2, and Kernel<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/boot/recover-root-password/"><a class="padding" href="/boot/recover-root-password/">How to recover the root password on RHEL based Linux<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/boot/sys-init-logging-and-tuning/"><a class="padding" href="/boot/sys-init-logging-and-tuning/">System Initialization, Message Logging, and System Tuning<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="parent " data-nav-id="/containers/"><label><input type="checkbox" checked><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Containers</span></label><a class="padding default-animation" href="/containers/"><i class="fa-solid fa-cubes"></i> Containers<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/containers/automating-wordpress-containers/"><a class="padding" href="/containers/automating-wordpress-containers/">Automating Wordpress Containers with Ansible and Podman<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="active hidden " data-nav-id="/containers/containernetworking/"><a class="padding" href="/containers/containernetworking/" aria-current="page"><i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/ansible-and-podman/"><a class="padding" href="/containers/ansible-and-podman/">Ansible and Podman<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/building-containers-with-containerfiles/"><a class="padding" href="/containers/building-containers-with-containerfiles/">Building Containers with Containerfiles<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/container-basics/"><a class="padding" href="/containers/container-basics/">Container Basics<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/container-registries/"><a class="padding" href="/containers/container-registries/">Container Registries<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/container-base-images/"><a class="padding" href="/containers/container-base-images/">Container Universal Base Images<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/intro-to-podman/"><a class="padding" href="/containers/intro-to-podman/">Containers<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/customizing-podman/"><a class="padding" href="/containers/customizing-podman/">Customizing Podman&#39;s Behavior<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/distrobox/"><a class="padding" href="/containers/distrobox/">Distrobox Basics<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/installing-podman/"><a class="padding" href="/containers/installing-podman/">Installing Podman<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/intro-to-containers/"><a class="padding" href="/containers/intro-to-containers/">Introduction to Containers<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/manage-trusted-image-registries/"><a class="padding" href="/containers/manage-trusted-image-registries/">Managing Trusted Image Registries<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/podman-links/"><a class="padding" href="/containers/podman-links/">Podman Links<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/podman-quadlets/"><a class="padding" href="/containers/podman-quadlets/">Podman Quadlets<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/podman-socket/"><a class="padding" href="/containers/podman-socket/">Podman Socket<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/containers/zot-container-image-registry-setup/"><a class="padding" href="/containers/zot-container-image-registry-setup/">Self Hosted Zot Container Registry<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/cyber-security/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Cyber Security</span></label><a class="padding default-animation" href="/cyber-security/"><i class="fa-solid fa-user-secret"></i> Cyber Security<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/cyber-security/security-enhanced-linux/"><a class="padding" href="/cyber-security/security-enhanced-linux/">Security Enhanced Linux<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/cyber-security/the-linux-firewall/"><a class="padding" href="/cyber-security/the-linux-firewall/">The Linux Firewall<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/cyber-security/the-secure-shell-service/"><a class="padding" href="/cyber-security/the-secure-shell-service/">The Secure Shell Service<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/desktop/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Desktop</span></label><a class="padding default-animation" href="/desktop/"><i class="fa-fw fas fa-computer"></i> Desktop<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/desktop/new-setup/"><a class="padding" href="/desktop/new-setup/">Configure Fedora Desktop using Ansible<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/desktop/my-fedora-setup/"><a class="padding" href="/desktop/my-fedora-setup/">My old Fedora Setup<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/desktop/silverblue/"><a class="padding" href="/desktop/silverblue/">Silverblue<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/files/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Files</span></label><a class="padding default-animation" href="/files/"><i class="fa-solid fa-copy"></i> Files<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/files/advanced-file-management/"><a class="padding" href="/files/advanced-file-management/">Advanced File Management<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/files/file-management/"><a class="padding" href="/files/file-management/">Basic File Managment<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/networking/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Networking</span></label><a class="padding default-animation" href="/networking/"><i class="fa-fw fas fa-network-wired"></i> Networking<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/networking/classfulipv4/"><a class="padding" href="/networking/classfulipv4/">Classful IPv4<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/networking/consoling_in_to_mx80_from_linux/"><a class="padding" href="/networking/consoling_in_to_mx80_from_linux/">Consoling in to MX80 from linux<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/networking/dns-and-time-syncronization/"><a class="padding" href="/networking/dns-and-time-syncronization/">DNS<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/networking/how-to-study-for-the-ccna-exam/"><a class="padding" href="/networking/how-to-study-for-the-ccna-exam/">How I Studied For CCNA<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/networking/juniper_cli_basics/"><a class="padding" href="/networking/juniper_cli_basics/">Juniper CLI Basics<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/networking/network-devices-and-connections/"><a class="padding" href="/networking/network-devices-and-connections/">Networking Devices and Connections<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/networking/networking-network-devices-and-network-connections/"><a class="padding" href="/networking/networking-network-devices-and-network-connections/">Networking Network Devices and Network Connections<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/networking/time-synchronization/"><a class="padding" href="/networking/time-synchronization/">Time Synchronization<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/networking/toggle_poe/"><a class="padding" href="/networking/toggle_poe/">Toggle PoE on a Juniper Switch<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/packages/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Packages</span></label><a class="padding default-animation" href="/packages/"><i class="fa-solid fa-box-open"></i> Packages<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/packages/advanced-package-management/"><a class="padding" href="/packages/advanced-package-management/">Advanced Package Management<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/packages/basic-package-management/"><a class="padding" href="/packages/basic-package-management/">Basic Package Management<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/packages/dnf-package-groups/"><a class="padding" href="/packages/dnf-package-groups/">DNF Package Groups<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/storage/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Storage</span></label><a class="padding default-animation" href="/storage/"><i class="fa-solid fa-hard-drive"></i> Storage<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/storage/autofs/"><a class="padding" href="/storage/autofs/">AutoFS<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/storage/local-filesystems-and-swap/"><a class="padding" href="/storage/local-filesystems-and-swap/">Local File Systems and Swap<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/storage/network-filesystem-nfs/"><a class="padding" href="/storage/network-filesystem-nfs/">Network File System (NFS)<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/storage/partitioning-mbr-gpt/"><a class="padding" href="/storage/partitioning-mbr-gpt/">Partitioning, MBR, and GPT<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/storage/rm-filesystem-from-partition/"><a class="padding" href="/storage/rm-filesystem-from-partition/">Remove a filesystem from a partition<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/storage/thin-provisioning/"><a class="padding" href="/storage/thin-provisioning/">Thin Provisioning and LVM<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/storage/virtual-data-optimizer-vdo/"><a class="padding" href="/storage/virtual-data-optimizer-vdo/">Virtual Data Optimizer (VDO)<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/system/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu System</span></label><a class="padding default-animation" href="/system/"><i class="fa-solid fa-server"></i> System<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/system/installation/"><a class="padding" href="/system/installation/">Installing RHEL Linux<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/system/interaction/"><a class="padding" href="/system/interaction/">Interaction<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/system/process-and-task-scheduling/"><a class="padding" href="/system/process-and-task-scheduling/">Process and Task Scheduling<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/tools/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Tools</span></label><a class="padding default-animation" href="/tools/"><i class="fa-solid fa-screwdriver-wrench"></i> Tools<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/tools/remove-formatting-from-highlights/"><a class="padding" href="/tools/remove-formatting-from-highlights/">How to Remove Formatting From Ebook Highlights With Vim<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/calibre-web-docker-nginx/"><a class="padding" href="/tools/calibre-web-docker-nginx/">Calibre Web with Docker and NGINX<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/you-need-to-learn-man-pages/"><a class="padding" href="/tools/you-need-to-learn-man-pages/">You Need to Learn Man Pages<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/proxmox-ha-proxy-setup/"><a class="padding" href="/tools/proxmox-ha-proxy-setup/">Proxmox PfSense HaProxy Setup<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/calibre-web-with-docker-and-nginx/"><a class="padding" href="/tools/calibre-web-with-docker-and-nginx/">Calibre Web with Docker and NGINX<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/how-to-build-a-website-with-hugo/"><a class="padding" href="/tools/how-to-build-a-website-with-hugo/">How to Build a website With Hugo<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/process-bookfusion-highlights/"><a class="padding" href="/tools/process-bookfusion-highlights/">How to Process Bookfusion Highlights with Vim<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/how-to-set-up-hugo-relearn-theme/"><a class="padding" href="/tools/how-to-set-up-hugo-relearn-theme/">How to Set Up Hugo Relearn Theme<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/learning-touch-typing/"><a class="padding" href="/tools/learning-touch-typing/">Learning Touch Typing<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/nextcloud-on-rhel-based-systems/"><a class="padding" href="/tools/nextcloud-on-rhel-based-systems/">Nextcloud on RHEL Based Systems<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/setting-up-a-self-hosted-nextcloud-server/"><a class="padding" href="/tools/setting-up-a-self-hosted-nextcloud-server/">Self hosting a Nextcloud Server<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/tools/vimguide/"><a class="padding" href="/tools/vimguide/">Vim Guide<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/virtualization/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Virtualization</span></label><a class="padding default-animation" href="/virtualization/"><i class="fa-solid fa-microchip"></i> Virtualization<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/virtualization/automate-kvm-vms/"><a class="padding" href="/virtualization/automate-kvm-vms/">Using Libvirt and Ansible to Automate KVM Virtual Machine Deployments<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/virtualization/using-vagrant-on-linux/"><a class="padding" href="/virtualization/using-vagrant-on-linux/">Using Vagrant on Linux<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+            <li class="" data-nav-id="/users-and-groups/"><label><input type="checkbox"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i><span class="a11y-only">Submenu Users and Groups</span></label><a class="padding default-animation" href="/users-and-groups/"><i class="fa-solid fa-users"></i> Users and Groups<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a><ul class="collapsible-menu">
+            <li class="" data-nav-id="/users-and-groups/advanced-user-management/"><a class="padding" href="/users-and-groups/advanced-user-management/">Advanced User Management<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li>
+            <li class="" data-nav-id="/users-and-groups/basic-user-management/"><a class="padding" href="/users-and-groups/basic-user-management/">Basic User Management<i class="fa-fw fas fa-check read-icon" aria-hidden="true"></i></a></li></ul></li>
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-historyclearer">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-history" aria-hidden="true"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <button>Clear History</button>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart" aria-hidden="true"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
+      </nav>
+    </aside>
     <div id="R-body" class="default-animation">
       <div id="R-body-overlay"></div>
-      <nav id="R-topbar" class="default-animation">
+      <header id="R-topbar" class="default-animation">
         <div class="topbar-wrapper default-animation">
           <div class="topbar-sidebar-divider default-animation"></div>
           <div class="topbar-area topbar-area-start" data-area="start">
-            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
-<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><button data-button-action="toggle-nav" type="button" title="Menu (CTRL&#43;ALT&#43;n)" aria-expanded="false"><i class="fa-fw fas fa-bars" aria-hidden="true"></i> <span class="title">Menu</span></button></span>
             </div>
-            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><button data-button-action="toggle-flyout" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)" aria-expanded="false"><i class="fa-fw fas fa-table-list" aria-hidden="true"></i> <span class="title">Table of Contents</span></button></span>
               <div class="topbar-content">
                 <div class="topbar-content-wrapper">
-<nav class="TableOfContents">
+<nav class="TableOfContents" aria-label="Table of Contents">
   <ul>
     <li><a href="#h2_299">Configuring Netavark</a></li>
     <li><a href="#h2_300">Creating a container with Podman and Netavark</a></li>
@@ -161,20 +324,24 @@ code, kbd, pre, samp {
               </div>
             </div>
           </div>
-          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/"><span itemprop="name">Linux Reader</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/containers/"><span itemprop="name">Containers</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li>
-          </ol>
+          <div class="topbar-area topbar-area-middle" data-area="middle">
+            <nav class="topbar-breadcrumbs breadcrumbs highlightable" aria-label="Breadcrumbs" data-overflow-title="Linux Reader &gt; Containers &gt; ">
+              <ol itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/"><span itemprop="name">Linux Reader</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/containers/"><span itemprop="name">Containers</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li>
+              </ol>
+            </nav>
+          </div>
           <div class="topbar-area topbar-area-end" data-area="end">
-            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
-<span class="btn cstyle button link noborder notitle interactive"><a href="/containers/containernetworking/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><a href="/containers/containernetworking/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i> <span class="title">Show Markdown</span></a></span>
             </div>
-            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle button link noborder notitle interactive"><a href="/containers/automating-wordpress-containers/" title="Automating Wordpress Containers with Ansible and Podman (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><a href="/containers/automating-wordpress-containers/" title="Automating Wordpress Containers with Ansible and Podman (🡐)"><i class="fa-fw fas fa-chevron-left" aria-hidden="true"></i> <span class="title">Previous page</span></a></span>
             </div>
-            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle button link noborder notitle interactive"><a href="/containers/ansible-and-podman/" title="Ansible and Podman (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><a href="/containers/ansible-and-podman/" title="Ansible and Podman (🡒)"><i class="fa-fw fas fa-chevron-right" aria-hidden="true"></i> <span class="title">Next page</span></a></span>
             </div>
-            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
-<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show" data-title-width-s="hide" data-title-width-m="hide" data-title-width-l="hide">
+<span class="btn cstyle button link noborder interactive"><button data-button-action="toggle-flyout" type="button" title="More" aria-expanded="false"><i class="fa-fw fas fa-ellipsis-v" aria-hidden="true"></i> <span class="title">More</span></button></span>
               <div class="topbar-content">
                 <div class="topbar-content-wrapper">
                   <div class="topbar-area topbar-area-more" data-area="more">
@@ -184,9 +351,9 @@ code, kbd, pre, samp {
             </div>
           </div>
         </div>
-      </nav>
+      </header>
       <div id="R-main-overlay"></div>
-      <main id="R-body-inner" class="highlightable containers" tabindex="-1">
+      <main id="R-main" class="highlightable containers">
         <div class="flex-block-wrapper">
 <article class="default">
   <header class="headline">
@@ -194,8 +361,8 @@ code, kbd, pre, samp {
 
 <h1 id=""></h1>
 
-<h1 id="h1_295" class="chapterNumber">12<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
-<h1 id="h1_296" class="chapterTitle">Implementing Container Networking Concepts<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h1 id="h1_295" class="chapterNumber">12<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
+<h1 id="h1_296" class="chapterTitle">Implementing Container Networking Concepts<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
 <p>Container network isolation leverages network namespaces to provide
 separate network stacks for each container.[]{.sentence-end} Without a
 container runtime, managing network interfaces across multiple
@@ -212,7 +379,7 @@ rootless and rootful containers.</p>
 <li>Exposing containers outside our underlying host</li>
 <li>Rootless container network behavior</li>
 </ul>
-<h1 id="h1_297" class="heading-1">Technical requirements<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h1 id="h1_297" class="heading-1">Technical requirements<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
 <p>To complete this chapter, you will need a machine with a working Podman
 installation.[]{.sentence-end} As we mentioned in <em><a href="/containers/containernetworking/#Chapter_3.xhtml#h1_83">Chapter
 3</a>{.chapref}</em>, <em>Running</em> <em>the First Container</em>,
@@ -230,7 +397,7 @@ be covering.</p>
 <p>You must also have a good understanding of basic networking concepts to
 understand topics such as routing, the IP protocol, DNS, and
 firewalling.</p>
-<h1 id="h1_298" class="heading-1">Configuring container networking and setting up Podman<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h1 id="h1_298" class="heading-1">Configuring container networking and setting up Podman<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
 <p>In this section, we'll cover[]{#Chapter_12.xhtml#idx_9caf0586
 .index-entry index-entry=&ldquo;container networking:configuring&rdquo;} Podman's
 networking implementation and how to configure
@@ -270,7 +437,7 @@ and[]{#Chapter_12.xhtml#idx_7882907f .index-entry
 index-entry=&ldquo;Podman:setting up&rdquo;} removed CNI network backend.</p>
 <p>In the next subsection, we'll focus on the Netavark backend, which is
 used by Podman 5 to orchestrate container networking.</p>
-<h2 id="h2_299" class="heading-2">Configuring Netavark<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="h2_299" class="heading-2">Configuring Netavark<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>Podman 4's release introduced []{#Chapter_12.xhtml#idx_e7e240b7
 .index-entry index-entry=&ldquo;Netavark:configuring&rdquo;}Netavark as the default
 network backend.[]{.sentence-end} The advantages of Netavark are as
@@ -289,7 +456,7 @@ and the <code>~/.local/share/containers/storage/networks</code>{.inlineCode} pat
 for rootless containers.</p>
 <p>The following configuration file shows an example network that's been
 created and managed under Netavark:</p>
-<div class="programlisting snippet-code highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>[
+<pre><code>[
      {
           &#34;name&#34;: &#34;netavark-example&#34;,
           &#34;id&#34;: &#34;d98700453f78ea2fdfe4a1f77eae9e121f3cbf4b6160dab89edf9ce23cb924d7&#34;,
@@ -309,7 +476,7 @@ created and managed under Netavark:</p>
                &#34;driver&#34;: &#34;host-local&#34;
           }
      }
-]</code></pre></div>
+]</code></pre>
 <p>The first noticeable element is []{#Chapter_12.xhtml#idx_5d2c0d9e
 .index-entry index-entry=&ldquo;Netavark:configuring&rdquo;}the compact size of the
 configuration file.[]{.sentence-end} The following fields are defined:</p>
@@ -361,7 +528,7 @@ not provide documentation on how to do so, and deliberately installs
 into a path not in the user's default <code>$PATH</code>{.inlineCode}.</p>
 <p>Now, let's look at the effects of creating a new container with
 Netavark.</p>
-<h2 id="h2_300" class="heading-2">Creating a container with Podman and Netavark<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="h2_300" class="heading-2">Creating a container with Podman and Netavark<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>Netavark manages the creation of network configurations in the container
 network namespace and the host network namespace, including the creation
 of <code>veth</code>{.inlineCode} pairs and the Linux bridge that's defined in the
@@ -375,7 +542,7 @@ interfaces are the []{#Chapter_12.xhtml#idx_abc1ed9e .index-entry
 index-entry=&ldquo;Podman:container, creating&rdquo;}only ones available, along with
 the loopback[]{#Chapter_12.xhtml#idx_9ced9c8b .index-entry
 index-entry=&ldquo;Netavark:container, creating&rdquo;} interface:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip addr show
+<pre><code># ip addr show
 1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -389,12 +556,12 @@ index-entry=&ldquo;Netavark:container, creating&rdquo;} interface:</p>
     inet 192.168.124.116/24 brd 192.168.124.255 scope global dynamic noprefixroute eth0
        valid_lft 2290sec preferred_lft 2290sec
     inet6 fe80::bde:e502:5c8d:caf/64 scope link noprefixroute
-       valid_lft forever preferred_lft forever</code></pre></div>
+       valid_lft forever preferred_lft forever</code></pre>
 <p>Let's run a new <code>n</code>{.inlineCode}<code>ginx</code>{.inlineCode} container and see
 what happens:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman run -d -p 8080:80 \
+<pre><code># podman run -d -p 8080:80 \
   --name nginx-netavark
-  docker.io/library/nginx</code></pre></div>
+  docker.io/library/nginx</code></pre>
 <p>When the []{#Chapter_12.xhtml#idx_57c9ba6d .index-entry
 index-entry=&ldquo;containers:creating, with Podman&rdquo;}container
 is[]{#Chapter_12.xhtml#idx_30f72776 .index-entry
@@ -403,7 +570,7 @@ index-entry=&ldquo;containers:creating, with Netavark&rdquo;} started, the
 .index-entry index-entry=&ldquo;Podman:container, creating&rdquo;} a
 <code>veth</code>{.inlineCode} interface []{#Chapter_12.xhtml#idx_8abc7766
 .index-entry index-entry=&ldquo;Netavark:container, creating&rdquo;}appear:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip addr show
+<pre><code># ip addr show
 1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -427,7 +594,7 @@ index-entry=&ldquo;containers:creating, with Netavark&rdquo;} started, the
 4: veth0@if2: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue master podman0 state UP group default qlen 1000
     link/ether de:0f:80:78:e7:b6 brd ff:ff:ff:ff:ff:ff link-netns netns-d490e486-f67a-08f4-c066-d87915abadbf
     inet6 fe80::ac62:f2ff:fe0b:94a3/64 scope link proto kernel_ll
-       valid_lft forever preferred_lft forever</code></pre></div>
+       valid_lft forever preferred_lft forever</code></pre>
 <p>The interesting part of <code>veth</code>{.inlineCode} pairs is that they can be
 spawned across multiple network namespaces and that a packet that's
 sent to one side of the pair is immediately received on the other side.</p>
@@ -442,8 +609,8 @@ Since Linux offers us the option to []{#Chapter_12.xhtml#idx_b26f4a80
 .index-entry index-entry=&ldquo;Netavark:container, creating&rdquo;}inspect network
 namespaces using the <code>ip netns</code>{.inlineCode} command, we can check
 whether the namespace exists and inspect its network stack:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip netns
-netns-d490e486-f67a-08f4-c066-d87915abadbf (id: 0)</code></pre></div>
+<pre><code># ip netns
+netns-d490e486-f67a-08f4-c066-d87915abadbf (id: 0)</code></pre>
 <p>note
 <strong>Hint</strong></p>
 <p>When a new network namespace is created, a file with the same name under
@@ -458,7 +625,7 @@ network namespace exists.[]{.sentence-end} Now, we
 []{#Chapter_12.xhtml#idx_ad91b4c8 .index-entry
 index-entry=&ldquo;Netavark:container, creating&rdquo;}want to inspect the network
 interfaces that have been defined inside it:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip netns exec netns-d490e486-f67a-08f4-c066-d87915abadbf ip addr show
+<pre><code># ip netns exec netns-d490e486-f67a-08f4-c066-d87915abadbf ip addr show
 1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -470,7 +637,7 @@ interfaces that have been defined inside it:</p>
     inet 10.88.0.2/16 brd 10.88.255.255 scope global eth0
        valid_lft forever preferred_lft forever
     inet6 fe80::886:78ff:fe41:118d/64 scope link proto kernel_ll
-       valid_lft forever preferred_lft forever</code></pre></div>
+       valid_lft forever preferred_lft forever</code></pre>
 <p>Previously, we[]{#Chapter_12.xhtml#idx_9dde31f5 .index-entry
 index-entry=&ldquo;containers:creating, with Podman&rdquo;} executed an
 <code>ip addr show</code>{.inlineCode} command
@@ -486,9 +653,9 @@ container's IPv4 address, set to <code>10.88.0.2</code>{.inlineCode}.</p>
 IPAM plugin, the container IP configuration is persisted to the
 <code>/run/containers/networks/ipam.db</code>{.inlineCode} file.</p>
 <p>We can also inspect the container's routing tables:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip netns exec netns-d490e486-f67a-08f4-c066-d87915abadbf ip route show
+<pre><code># ip netns exec netns-d490e486-f67a-08f4-c066-d87915abadbf ip route show
 default via 10.88.0.1 dev eth0 proto static metric 100
-10.88.0.0/16 dev eth0 proto kernel scope link src 10.88.0.2</code></pre></div>
+10.88.0.0/16 dev eth0 proto kernel scope link src 10.88.0.2</code></pre>
 <p>All the outbound []{#Chapter_12.xhtml#idx_0bbc4f5f .index-entry
 index-entry=&ldquo;containers:creating, with Netavark&rdquo;}traffic that's
 directed to the external networks will go through the
@@ -509,12 +676,12 @@ index-entry=&ldquo;Netavark:container, creating&rdquo;}namespace.</p>
 for forwarding.[]{.sentence-end} In a default installation using
 <code>nftables</code>{.inlineCode}, it is possible to show all firewall rules
 created by Podman:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># nft list table inet netavark</code></pre></div>
+<pre><code># nft list table inet netavark</code></pre>
 <p>Thanks to the previous command, you should be able to see all the
 firewall rules created by Podman.</p>
 <p>In the next subsection, we will learn how to manage and customize
 container networks with the CLI tools that are offered by Podman.</p>
-<h2 id="h2_301" class="heading-2">Managing networks with Podman<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="h2_301" class="heading-2">Managing networks with Podman<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>The <code>podman network</code>{.inlineCode} command provides
 []{#Chapter_12.xhtml#idx_8ef7cb63 .index-entry
 index-entry=&ldquo;Podman:networks, managing&rdquo;}the necessary tools for managing
@@ -542,10 +709,10 @@ rootless networks are written to
 <code>~/.local/share/containers/storage/networks</code>{.inlineCode}.</p>
 <p>The following command creates a new network called
 <code>example1</code>{.inlineCode}:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman network create \
+<pre><code># podman network create \
   --driver bridge \
   --gateway &#34;10.89.0.1&#34; \
-  --subnet &#34;10.89.0.0/16&#34; example1</code></pre></div>
+  --subnet &#34;10.89.0.0/16&#34; example1</code></pre>
 <p>Here, we provided <code>subnet</code>{.inlineCode} and <code>gateway</code>{.inlineCode}
 information, along with the <code>driver</code>{.inlineCode} type.[]{.sentence-end}
 The resulting network configuration is written in the aforementioned
@@ -553,7 +720,7 @@ paths according to the kind of network backend and can be inspected with
 the <code>podman network inspect</code>{.inlineCode} command.</p>
 <p>The following output shows the configuration for the Netavark network
 backend:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman network inspect example1
+<pre><code># podman network inspect example1
 [
      {
           &#34;name&#34;: &#34;example1&#34;,
@@ -575,7 +742,7 @@ backend:</p>
           },
           &#34;containers&#34;: {}
      }
-]</code></pre></div>
+]</code></pre>
 <p>The new[]{#Chapter_12.xhtml#idx_2d6ec5a5 .index-entry
 index-entry=&ldquo;Podman:networks, managing&rdquo;} network configuration shows
 that a bridge called <code>podman1</code>{.inlineCode} will
@@ -587,63 +754,63 @@ and that containers will allocate IPs from the
 <code>podmanN</code>{.inlineCode} pattern, with <em>N</em> <em>&gt;=</em> <em>0</em>.</p>
 <p>To list all the existing networks, we can use the
 <code>podman network ls</code>{.inlineCode} command:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman network ls
+<pre><code># podman network ls
 NETWORK ID    NAME        DRIVER
 a8ca04a41ef3  example1    bridge
-2f259bab93aa  podman      bridge</code></pre></div>
+2f259bab93aa  podman      bridge</code></pre>
 <p>Now, it's time to spin up a container that's attached to the new
 network.[]{.sentence-end} The following code creates a PostgreSQL
 database that's attached to the <code>example1</code>{.inlineCode} network:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman run -d -p 5432:5432 \
+<pre><code># podman run -d -p 5432:5432 \
   --network example1 \
   -e POSTGRES_PASSWORD=password \
   --name postgres \
   docker.io/library/postgres
-533792e9522fc65371fa6d694526400a3a01f29e6de9b2024e84895f354ed2bb</code></pre></div>
+533792e9522fc65371fa6d694526400a3a01f29e6de9b2024e84895f354ed2bb</code></pre>
 <p>The new container receives an address from the
 <code>10.89.0.0/16</code>{.inlineCode} subnet, as shown by the
 <code>podman inspect</code>{.inlineCode} command:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman inspect postgres --format &#39;{{.NetworkSettings.Networks.example1.IPAddress}}&#39;
-10.89.0.2</code></pre></div>
+<pre><code># podman inspect postgres --format &#39;{{.NetworkSettings.Networks.example1.IPAddress}}&#39;
+10.89.0.2</code></pre>
 <p>With the Netavark[]{#Chapter_12.xhtml#idx_30b8d82e .index-entry
 index-entry=&ldquo;Podman:networks, managing&rdquo;} network backend, we can
 double-check this information[]{#Chapter_12.xhtml#idx_5c152065
 .index-entry index-entry=&ldquo;networks:managing, with Podman&rdquo;} by looking at
 the contents of the <code>/run/containers/networks/</code>{.inlineCode} folder:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ls -la /run/containers/networks/
+<pre><code># ls -la /run/containers/networks/
 total 28
 drwxr-xr-x. 4 root root   120 Jul 11 18:54 .
 drwx------. 4 root root    80 Jul 11 18:49 ..
 drwxr-xr-x. 2 root root    80 Jul 11 18:54 aardvark-dns
 -rw-r--r--. 1 root root     0 Jul 11 18:54 aardvark.lock
 drwxr-xr-x. 4 root root   120 Jul 11 18:54 firewall
--rw-------. 1 root root 32768 Jul 11 18:54 ipam.db</code></pre></div>
+-rw-------. 1 root root 32768 Jul 11 18:54 ipam.db</code></pre>
 <p>Looking at the content of the <code>ipam.db</code>{.inlineCode} file, we find the
 following:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># cat /run/containers/networks/ipam.db | grep 10.89.0.2
-grep: (standard input): binary file matches</code></pre></div>
+<pre><code># cat /run/containers/networks/ipam.db | grep 10.89.0.2
+grep: (standard input): binary file matches</code></pre>
 <p>Podman uses BoltDB, a key-value store, to persist IPAM data that is
 saved in that binary file.</p>
 <p>We can also see that a new Linux bridge has been created:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip addr show podman1
+<pre><code># ip addr show podman1
 3: podman1: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP group default qlen 1000
     link/ether c2:74:9e:cb:4b:d4 brd ff:ff:ff:ff:ff:ff
     inet 10.89.0.1/16 brd 10.89.255.255 scope global podman1
        valid_lft forever preferred_lft forever
     inet6 fe80::c074:9eff:fecb:4bd4/64 scope link proto kernel_ll
-       valid_lft forever preferred_lft forever</code></pre></div>
+       valid_lft forever preferred_lft forever</code></pre>
 <p>The new device is connected to one peer of the PostgreSQL container's
 <code>veth</code>{.inlineCode} pair:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># bridge link show
-4: veth0@eth0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master podman1 state forwarding priority 32 cost 2</code></pre></div>
+<pre><code># bridge link show
+4: veth0@eth0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master podman1 state forwarding priority 32 cost 2</code></pre>
 <p>Here, we can see that <code>veth0@eth0</code>{.inlineCode} is attached to the
 <code>podman1</code>{.inlineCode} bridge.[]{.sentence-end} The interface has the
 following configuration:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip addr show veth0
+<pre><code># ip addr show veth0
 4: veth0@if2: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue master podman1 state UP group default qlen 1000
     link/ether de:0f:80:78:e7:b6 brd ff:ff:ff:ff:ff:ff link-netns netns-0a6b7e3b-1784-fb72-1598-caba854b137d
     inet6 fe80::dc0f:80ff:fe78:e7b6/64 scope link proto kernel_ll
-       valid_lft forever preferred_lft forever</code></pre></div>
+       valid_lft forever preferred_lft forever</code></pre>
 <p>The preceding []{#Chapter_12.xhtml#idx_73aa6c8f .index-entry
 index-entry=&ldquo;Podman:networks, managing&rdquo;}output also shows that the other
 side of the <code>veth</code>{.inlineCode} pair is[]{#Chapter_12.xhtml#idx_0e2454bf
@@ -652,7 +819,7 @@ the container's network namespace&mdash;that is,
 <code>netns-0a6b7e3b-1784-fb72-1598-caba854b137d</code>{.inlineCode}.[]{.sentence-end}
 We can inspect the container's network configuration and confirm the IP
 address that's been allocated from the new subnet:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip netns exec netns-0a6b7e3b-1784-fb72-1598-caba854b137d ip addr show
+<pre><code># ip netns exec netns-0a6b7e3b-1784-fb72-1598-caba854b137d ip addr show
 1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -664,7 +831,7 @@ address that's been allocated from the new subnet:</p>
     inet 10.89.0.2/16 brd 10.89.255.255 scope global eth0
        valid_lft forever preferred_lft forever
     inet6 fe80::846f:1dff:fe25:fd68/64 scope link proto kernel_ll
-       valid_lft forever preferred_lft forever</code></pre></div>
+       valid_lft forever preferred_lft forever</code></pre>
 <p>It is possible to []{#Chapter_12.xhtml#idx_1287fef5 .index-entry
 index-entry=&ldquo;Podman:networks, managing&rdquo;}connect a running container to
 another network without[]{#Chapter_12.xhtml#idx_689d9df2 .index-entry
@@ -675,12 +842,12 @@ new network is created.[]{.sentence-end} This feature, which is useful
 for use cases such as reverse proxies, can be achieved with the
 <code>podman network connect</code>{.inlineCode} command.[]{.sentence-end} Let's
 try to run a new <code>net_example</code>{.inlineCode} container:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman run -d -p 8080:80 --name net_example docker.io/library/nginx
-# podman network connect example1 net_example</code></pre></div>
+<pre><code># podman run -d -p 8080:80 --name net_example docker.io/library/nginx
+# podman network connect example1 net_example</code></pre>
 <p>To verify that the container has been attached to the new network, we
 can run the <code>podman inspect</code>{.inlineCode} command and look at the
 networks:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman inspect net_example
+<pre><code># podman inspect net_example
 [...omitted output...]
               &#34;Networks&#34;: {
                     &#34;example1&#34;: {
@@ -719,7 +886,7 @@ networks:</p>
                     }
                }
 
-[…omitted output...]</code></pre></div>
+[…omitted output...]</code></pre>
 <p>Here, we can see that []{#Chapter_12.xhtml#idx_0703c79e .index-entry
 index-entry=&ldquo;Podman:networks, managing&rdquo;}the container now has two
 interfaces attached to []{#Chapter_12.xhtml#idx_2f6f8283 .index-entry
@@ -728,12 +895,12 @@ and <code>example1</code>{.inlineCode} networks, with IP addresses allocated fro
 each network's subnet.</p>
 <p>To disconnect a container from a network, we can use the
 <code>podman network disconnect</code>{.inlineCode} command:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman network disconnect example1 net_example</code></pre></div>
+<pre><code># podman network disconnect example1 net_example</code></pre>
 <p>When a network is no longer necessary and is disconnected from running
 containers, we can delete it with the <code>podman network rm</code>{.inlineCode}
 command, except for the default network named <code>podman</code>{.inlineCode}:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman network rm example1
-example1</code></pre></div>
+<pre><code># podman network rm example1
+example1</code></pre>
 <p>The command's output shows the list of removed networks.</p>
 <p>note
 <strong>Important</strong> <strong>note</strong></p>
@@ -749,18 +916,18 @@ specific network.[]{.sentence-end} To[]{#Chapter_12.xhtml#idx_b0ef4061
 .index-entry index-entry=&ldquo;networks:managing, with Podman&rdquo;} remove all
 unused networks, the <code>podman network prune</code>{.inlineCode} command is a
 better choice:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman network prune
+<pre><code># podman network prune
 WARNING! This will remove all networks not used by at least one container.
 Are you sure you want to continue? [y/N] y
 example2
-db_network</code></pre></div>
+db_network</code></pre>
 <p>In this section, we learned about the new Netavark network configuration
 manager and how Podman leverages its interface to simplify container
 networking.[]{.sentence-end} In a multi-tier or microservices scenario,
 we need to let containers communicate with each other.[]{.sentence-end}
 In the next section, we will learn how to manage container-to-container
 communication.</p>
-<h1 id="h1_302" class="heading-1">Interconnecting two or more containers<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h1 id="h1_302" class="heading-1">Interconnecting two or more containers<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
 <p>Using our knowledge from the []{#Chapter_12.xhtml#idx_c2810f8a
 .index-entry index-entry=&ldquo;containers:interconnecting&rdquo;}previous section,
 we should be aware that two or more containers that have been created
@@ -771,10 +938,10 @@ networks will be able to reach each other on different subnets by
 routing packets through their networks.</p>
 <p>To demonstrate this, let's create a couple of <code>busybox</code>{.inlineCode}
 containers in the same default network:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman run -d --name endpoint1 \
+<pre><code># podman run -d --name endpoint1 \
   --cap-add=net_admin,net_raw busybox /bin/sleep 10000
 # podman run -d --name endpoint2 \
-  --cap-add=net_admin,net_raw busybox /bin/sleep 10000</code></pre></div>
+  --cap-add=net_admin,net_raw busybox /bin/sleep 10000</code></pre>
 <p>In our lab, the two containers have <code>10.88.0.3</code>{.inlineCode}
 (<code>endpoint1</code>{.inlineCode}) and <code>10.88.0.4</code>{.inlineCode}
 (<code>endpoint2</code>{.inlineCode}) as their addresses.[]{.sentence-end} These
@@ -789,15 +956,15 @@ to let the containers run commands such as <code>ping</code>{.inlineCode} or
 <p>Let's try to run a <code>traceroute</code>{.inlineCode} command from
 <code>endpoint1</code>{.inlineCode} to <code>endpoint2</code>{.inlineCode} to see the path of
 a packet:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman exec -it endpoint1 traceroute 10.88.0.4
+<pre><code># podman exec -it endpoint1 traceroute 10.88.0.4
 traceroute to 10.88.0.4 (10.88.0.4), 30 hops max, 46 byte packets
- 1  10.88.0.4 (10.88.0.4)  0.009 ms  0.007 ms  0.005 ms</code></pre></div>
+ 1  10.88.0.4 (10.88.0.4)  0.009 ms  0.007 ms  0.005 ms</code></pre>
 <p>As we can see, the packet stays on the internal network and reaches the
 node without additional hops.</p>
 <p>Now, let's create a new network, <code>net1</code>{.inlineCode}, and connect a
 container called <code>endpoint3</code>{.inlineCode} to it:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman network create --driver bridge --gateway &#34;10.90.0.1&#34; --subnet &#34;10.90.0.0/16&#34; --opt isolate=false net1
-# podman run -d --name endpoint3 --network=net1 --cap-add=net_admin,net_raw busybox /bin/sleep 10000</code></pre></div>
+<pre><code># podman network create --driver bridge --gateway &#34;10.90.0.1&#34; --subnet &#34;10.90.0.0/16&#34; --opt isolate=false net1
+# podman run -d --name endpoint3 --network=net1 --cap-add=net_admin,net_raw busybox /bin/sleep 10000</code></pre>
 <p>We are explicitly[]{#Chapter_12.xhtml#idx_789937e5 .index-entry
 index-entry=&ldquo;containers:interconnecting&rdquo;} setting
 <code>--opt isolate=false</code>{.inlineCode} to disable
@@ -807,10 +974,10 @@ as isolation will be enforced.</p>
 <p>The container in our lab gets an IP address of
 <code>10.90.0.2</code>{.inlineCode}.[]{.sentence-end} Let's see the network path
 from <code>endpoint1</code>{.inlineCode} to <code>endpoint3</code>{.inlineCode}:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman exec -it endpoint1 traceroute 10.90.0.2
+<pre><code># podman exec -it endpoint1 traceroute 10.90.0.2
 traceroute to 10.90.0.2 (10.90.0.2), 30 hops max, 46 byte packets
 1  host.containers.internal (10.88.0.1)  0.003 ms  0.001 ms  0.006 ms
-2  10.90.0.2 (10.90.0.2)  0.001 ms  0.002 ms  0.002 ms</code></pre></div>
+2  10.90.0.2 (10.90.0.2)  0.001 ms  0.002 ms  0.002 ms</code></pre>
 <p>This time, the packet has traversed the <code>endpoint1</code>{.inlineCode}
 container's default gateway (<code>10.88.0.1</code>{.inlineCode}) and reached the
 <code>endpoint3</code>{.inlineCode} container, which is routed from the host to the
@@ -820,7 +987,7 @@ and understand.[]{.sentence-end} However, we are still missing an
 important aspect for container-to-container communication: DNS
 resolution.</p>
 <p>Let's learn how to leverage this feature with Podman networks.</p>
-<h2 id="h2_303" class="heading-2">Containers DNS resolution<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="h2_303" class="heading-2">Containers DNS resolution<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>Despite its many configuration[]{#Chapter_12.xhtml#idx_44805019
 .index-entry index-entry=&ldquo;containers DNS resolution&rdquo;} caveats, DNS
 resolution is a very simple concept: a service is queried to provide the
@@ -854,27 +1021,27 @@ PostgreSQL database.[]{.sentence-end} For our demonstration, we will run
 both the database and the web application on the same network.</p>
 <p>First, we must create the PostgreSQL database Pod while providing a
 generic username and password:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman run -d \
+<pre><code># podman run -d \
    --network net1 --name db \
    -e POSTGRES_USER=admin \
    -e POSTGRES_PASSWORD=password \
    -e POSTGRES_DB=students \
-   postgres</code></pre></div>
+   postgres</code></pre>
 <p>Next, we must restore the data from the SQL dump in the
 <code>students</code>{.inlineCode} folder to the database:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># cd Chapter11/students
-# cat db.sql | podman exec -i db psql -U admin students</code></pre></div>
+<pre><code># cd Chapter11/students
+# cat db.sql | podman exec -i db psql -U admin students</code></pre>
 <p>If you haven't already built it in the previous chapters, then you need
 to build the <code>students</code>{.inlineCode} container image and run it on the
 host:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># buildah build -t students .
+<pre><code># buildah build -t students .
 # podman run -d \
    --network net1 \
    -p 8080:8080 \
    --name webapp \
    students \
    students -host db -port 5432 \
-   -username admin -password password</code></pre></div>
+   -username admin -password password</code></pre>
 <p>Notice the highlighted part of the command: the <code>students</code>{.inlineCode}
 application accepts the <code>-host</code>{.inlineCode}, <code>-port</code>{.inlineCode},
 <code>-username</code>{.inlineCode}, and <code>-password</code>{.inlineCode} options to
@@ -890,13 +1057,13 @@ the <code>net1</code>{.inlineCode} container network, where both containers were
 created.</p>
 <p>Let's try to call the <code>students</code>{.inlineCode} application API and see
 what happens:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># curl localhost:8080/students
-{&#34;Id&#34;:10149,&#34;FirstName&#34;:&#34;Frank&#34;,&#34;MiddleName&#34;:&#34;Vincent&#34;,&#34;LastName&#34;:&#34;Zappa&#34;,&#34;Class&#34;:&#34;3A&#34;,&#34;Course&#34;:&#34;Composition&#34;}</code></pre></div>
+<pre><code># curl localhost:8080/students
+{&#34;Id&#34;:10149,&#34;FirstName&#34;:&#34;Frank&#34;,&#34;MiddleName&#34;:&#34;Vincent&#34;,&#34;LastName&#34;:&#34;Zappa&#34;,&#34;Class&#34;:&#34;3A&#34;,&#34;Course&#34;:&#34;Composition&#34;}</code></pre>
 <p>The query worked fine, meaning that the application successfully queried
 the database.[]{.sentence-end} But how did this happen? How did it
 resolve the container IP address by only knowing its name? In the next
 section, we'll look at the behavior of the Netavark network backend.</p>
-<h3 id="h3_304" class="heading-3">DNS resolution on a Netavark network backend<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<h3 id="h3_304" class="heading-3">DNS resolution on a Netavark network backend<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <p>In the[]{#Chapter_12.xhtml#idx_be211d32 .index-entry
 index-entry=&ldquo;Netavark network backend:DNS resolution&rdquo;} preceding example
 with a []{#Chapter_12.xhtml#idx_2febf738 .index-entry
@@ -918,9 +1085,9 @@ in those networks.</p>
 <p>When a new network with DNS resolution enabled is created, a new
 <code>aardvark-dns</code>{.inlineCode} process is created, as shown in the
 following code:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ps aux | grep aardvark-dns
+<pre><code># ps aux | grep aardvark-dns
 root        9115  0.0  0.0 344732  2584 pts/0    Sl   20:15   0:00 /usr/libexec/podman/aardvark-dns --config /run/containers/networks/aardvark-dns -p 53 run
-root       10831  0.0  0.0   6400  2044 pts/0    S+   23:36   0:00 grep --color=auto aardvark-dns</code></pre></div>
+root       10831  0.0  0.0   6400  2044 pts/0    S+   23:36   0:00 grep --color=auto aardvark-dns</code></pre>
 <p>The process listens on port <code>53/udp</code>{.inlineCode} of the host network
 namespace for rootful containers and on port <code>53/udp</code>{.inlineCode} of
 the rootless network namespace for rootless containers.[]{.sentence-end}
@@ -934,11 +1101,11 @@ the <code>aardvark-dns</code>{.inlineCode} process stores the resolution
 configurations under different files, named after the associated
 network.[]{.sentence-end} For example, for the <code>net1</code>{.inlineCode}
 network, we will find content similar to the following:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># cat /run/containers/networks/aardvark-dns/net1
+<pre><code># cat /run/containers/networks/aardvark-dns/net1
 10.90.0.1
 d397b12635f166dd92d56310cf7cc56cac148f3d46c49947d35915f570125767 10.90.0.2  endpoint3,d397b12635f1
 1d140d617b04d3697b049195b05b5e37805d9ffbadee66cfabc8df05fc0e07f5 10.90.0.3  db,1d140d617b04
-70c0dbfba6f2fd3a451d799d12df16514f6b4e05768f410fec8633093ca4d0bb 10.90.0.6  webapp,70c0dbfba6f2</code></pre></div>
+70c0dbfba6f2fd3a451d799d12df16514f6b4e05768f410fec8633093ca4d0bb 10.90.0.6  webapp,70c0dbfba6f2</code></pre>
 <p>The file stores IPv4[]{#Chapter_12.xhtml#idx_ea255476 .index-entry
 index-entry=&ldquo;Netavark network backend:DNS resolution&rdquo;} addresses (and
 IPv6 addresses, if present) for []{#Chapter_12.xhtml#idx_e7b4828e
@@ -950,7 +1117,7 @@ short IDs resolved to the IPv4 addresses.</p>
 listening for incoming requests.[]{.sentence-end} Once again, it
 corresponds to the default gateway address for the network.</p>
 <p>Let's make a test by reaching another container by name:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ podman network create web-stack
+<pre><code>$ podman network create web-stack
 web-stack
 
 $ podman run -d \
@@ -969,7 +1136,7 @@ Last-Modified: Wed, 04 Feb 2026 15:12:20 GMT
 Connection: keep-alive
 ETag: &#34;698361d4-267&#34;
 Accept-Ranges: bytes
-...</code></pre></div>
+...</code></pre>
 <p>Connecting []{#Chapter_12.xhtml#idx_7b2c931a .index-entry
 index-entry=&ldquo;Netavark network backend:DNS resolution&rdquo;}containers across
 the same network allows for fast []{#Chapter_12.xhtml#idx_39278ab9
@@ -979,7 +1146,7 @@ communication across different services running in separate network
 namespaces.[]{.sentence-end} However, there are use cases where
 containers must share the same network namespace.[]{.sentence-end}
 Podman offers a solution to achieve this goal easily: Pods.</p>
-<h2 id="h2_305" class="heading-2">Running containers inside a Pod<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="h2_305" class="heading-2">Running containers inside a Pod<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>The concept of a Pod comes from the Kubernetes
 architecture.[]{.sentence-end} According to the official upstream
 documentation, &quot;<em>A</em> <em>Pod</em> <em>is a group of one or more containers, with
@@ -1008,7 +1175,7 @@ Pod.</p>
 containers and Pods, and start with a clean environment.</p>
 <p><code>podman</code>{.inlineCode}<code> pod create</code>{.inlineCode} initializes a new, empty
 Pod from scratch:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman pod create --name example_pod</code></pre></div>
+<pre><code># podman pod create --name example_pod</code></pre>
 <p>note
 <strong>Important</strong> <strong>note</strong></p>
 <p>When a new, empty Pod is created, Podman also creates an
@@ -1018,37 +1185,37 @@ based on the <code>k8s.gcr.io/pause</code>{.inlineCode} image for Podman 3 and a
 locally-built <code>podman-pause</code>{.inlineCode} image for Podman 4.</p>
 <p>Now, we can create two basic <code>busybox</code>{.inlineCode} containers inside
 the Pod:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman create --name c1 --pod example_pod busybox sh -c &#39;sleep 10000&#39;
-# podman create --name c2 --pod example_pod busybox sh -c &#39;sleep 10000&#39;</code></pre></div>
+<pre><code># podman create --name c1 --pod example_pod busybox sh -c &#39;sleep 10000&#39;
+# podman create --name c2 --pod example_pod busybox sh -c &#39;sleep 10000&#39;</code></pre>
 <p>Finally, we can start the Pod (and its associated containers) with the
 <code>podman pod start</code>{.inlineCode} command:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman pod start example_pod</code></pre></div>
+<pre><code># podman pod start example_pod</code></pre>
 <p>Here, we have a running []{#Chapter_12.xhtml#idx_a5706625 .index-entry
 index-entry=&ldquo;containers:running, inside Pod&rdquo;}Pod with two containers
 (plus an <code>infra</code>{.inlineCode} one) running.[]{.sentence-end}
 To[]{#Chapter_12.xhtml#idx_792d1f93 .index-entry
 index-entry=&ldquo;Pods:containers, running inside&rdquo;} verify its status, we can
 use the <code>podman pod ps</code>{.inlineCode} command:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman pod ps
+<pre><code># podman pod ps
 POD ID        NAME         STATUS      CREATED        INFRA ID      # OF CONTAINERS
-8f89f37b8f3b  example_pod  Degraded    8 minutes ago  95589171284a  4</code></pre></div>
+8f89f37b8f3b  example_pod  Degraded    8 minutes ago  95589171284a  4</code></pre>
 <p>With the <code>podman pod top</code>{.inlineCode} command, we can see the resources
 that are being consumed by each container in the Pod:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman pod top example_pod
+<pre><code># podman pod top example_pod
 USER        PID         PPID        %CPU        ELAPSED          TTY         TIME        COMMAND
 root        1           0           0.000       10.576973703s  ?           0s          sleep 1000
 0           1           0           0.000       10.577293395s  ?           0s          /catatonit -P
-root        1           0           0.000       9.577587032s   ?           0s          sleep 1000</code></pre></div>
+root        1           0           0.000       9.577587032s   ?           0s          sleep 1000</code></pre>
 <p>After creating the Pod, we can inspect the network's
 behavior.[]{.sentence-end} First, we will see that only one network
 namespace has been created in the system:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip netns
-netns-17b9bb67-5ce6-d533-ecf0-9d7f339e6ebd (id: 0)</code></pre></div>
+<pre><code># ip netns
+netns-17b9bb67-5ce6-d533-ecf0-9d7f339e6ebd (id: 0)</code></pre>
 <p>Let's check the IP []{#Chapter_12.xhtml#idx_97fe2611 .index-entry
 index-entry=&ldquo;containers:running, inside Pod&rdquo;}configuration for this
 namespace and its related network []{#Chapter_12.xhtml#idx_a5c6e04e
 .index-entry index-entry=&ldquo;Pods:containers, running inside&rdquo;}stack:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># ip netns exec netns-17b9bb67-5ce6-d533-ecf0-9d7f339e6ebd ip addr show
+<pre><code># ip netns exec netns-17b9bb67-5ce6-d533-ecf0-9d7f339e6ebd ip addr show
 1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -1060,14 +1227,14 @@ namespace and its related network []{#Chapter_12.xhtml#idx_a5c6e04e
     inet 10.88.0.3/16 brd 10.88.255.255 scope global eth0
        valid_lft forever preferred_lft forever
     inet6 fe80::a41b:bcff:fe8e:651e/64 scope link
-       valid_lft forever preferred_lft forever</code></pre></div>
+       valid_lft forever preferred_lft forever</code></pre>
 <p>To verify that the <code>c1</code>{.inlineCode} and <code>c2</code>{.inlineCode} containers
 share the same network namespace and are running with an IP address of
 <code>10.88.0.3</code>{.inlineCode}, we can run the same
 <code>ip addr show</code>{.inlineCode} command inside the containers using the
 <code>podman exec</code>{.inlineCode} command:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman exec -it c1 ip addr show
-# podman exec -it c2 ip addr show</code></pre></div>
+<pre><code># podman exec -it c1 ip addr show
+# podman exec -it c2 ip addr show</code></pre>
 <p>These two containers are expected to return the same output as the
 <code>netns-17b9bb67-5ce6-d533-ecf0-9d7f339e6ebd</code>{.inlineCode} network
 namespace.</p>
@@ -1077,8 +1244,8 @@ index-entry=&ldquo;containers:running, inside Pod&rdquo;} Pod
 index-entry=&ldquo;Pods:containers, running inside&rdquo;}can be stopped and removed
 with the <code>podman pod stop</code>{.inlineCode} and <code>podman pod rm</code>{.inlineCode}
 commands, respectively:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman pod stop example_pod
-# podman pod rm example_pod</code></pre></div>
+<pre><code># podman pod stop example_pod
+# podman pod rm example_pod</code></pre>
 <p>We will cover Pods in more detail in <em><a href="/containers/containernetworking/#Chapter_14.xhtml#h1_330">Chapter
 14</a>{.chapref}</em>, <em>Interacting</em> <em>with systemd
 and Kubernetes</em>, where we will also discuss name resolution and
@@ -1091,7 +1258,7 @@ external world.[]{.sentence-end} For this reason, in the next section,
 we will investigate the best practices that can be applied to expose
 containers outside their hosts and make their services accessible to
 other clients/consumers.</p>
-<h1 id="h1_306" class="heading-1">Exposing containers outside our underlying host<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h1 id="h1_306" class="heading-1">Exposing containers outside our underlying host<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
 <p>Container adoption in an enterprise company or a community project could
 be a hard thing to do, and could require time.[]{.sentence-end} For this
 reason, we may not have all the required services running as containers
@@ -1115,7 +1282,7 @@ service to the outside world.</p>
 <p>Exposing a container starts with port publishing
 activities.[]{.sentence-end} We'll learn what this is in the next
 section.</p>
-<h2 id="h2_307" class="heading-2">Port publishing<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="h2_307" class="heading-2">Port publishing<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>Port publishing[]{#Chapter_12.xhtml#idx_abd36c46 .index-entry
 index-entry=&ldquo;port publishing&rdquo;} consists of instructing Podman to create
 a temporary mapping between the container's ports and some random or
@@ -1124,7 +1291,7 @@ custom host's ports.</p>
 consists of adding the <code>-p</code>{.inlineCode} or <code>--publish</code>{.inlineCode}
 option to the <code>run</code>{.inlineCode} command.[]{.sentence-end} Let's see
 how it works:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>-p=ip:hostPort:containerPort</code></pre></div>
+<pre><code>-p=ip:hostPort:containerPort</code></pre>
 <p>The previous option publishes a container's port, or range of ports, to
 the host.</p>
 <p>You can also specify the protocol:
@@ -1138,7 +1305,7 @@ port will be bound to all the IPs of the underlying
 host.[]{.sentence-end} If we do not set the host port, the container's
 port will be randomly assigned a port on the host.</p>
 <p>Let's look at an example of the port publishing option:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman run -dt -p 8080:80/tcp docker.io/library/httpd
+<pre><code># podman run -dt -p 8080:80/tcp docker.io/library/httpd
 Trying to pull docker.io/library/httpd:latest...
 Getting image source signatures
 Copying blob 41c22baa66ec done
@@ -1149,7 +1316,7 @@ Copying blob 67283bbdd4a0 done
 Copying config dabbfbe0c5 done
 Writing manifest to image destination
 Storing signatures
-ea23dbbeac2ea4cb6d215796e225c0e7c7cf2a979862838ef4299d410c90ad44</code></pre></div>
+ea23dbbeac2ea4cb6d215796e225c0e7c7cf2a979862838ef4299d410c90ad44</code></pre>
 <p>As you can see, we have []{#Chapter_12.xhtml#idx_c85a77aa .index-entry
 index-entry=&ldquo;port publishing&rdquo;}told Podman to run a container starting
 from the <code>httpd</code>{.inlineCode} base image.[]{.sentence-end} Then, we
@@ -1159,17 +1326,17 @@ underlying host port, <code>8</code>{.inlineCode}<code>08</code>{.inlineCode}<co
 to port <code>80</code>{.inlineCode} of the container.</p>
 <p>Now, we can use the <code>podman port</code>{.inlineCode} command to see the actual
 mapping:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman ps
+<pre><code># podman ps
 CONTAINER ID  IMAGE                           COMMAND           CREATED        STATUS            PORTS               NAMES
 ea23dbbeac2e  docker.io/library/httpd:latest  httpd-foreground  3 minutes ago  Up 3 minutes ago  0.0.0.0:8080-&gt;80/tcp  ecstatic_chaplygin
 # podman port ea23dbbeac2e
-80/tcp -&gt; 0.0.0.0:8080</code></pre></div>
+80/tcp -&gt; 0.0.0.0:8080</code></pre>
 <p>First, we requested the list of running containers and then passed the
 correct container ID to the <code>podman port</code>{.inlineCode}
 command.[]{.sentence-end} We can check whether the mapping is working
 properly like so:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># curl localhost:8080
-&lt;html&gt;&lt;body&gt;&lt;h1&gt;It works!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></div>
+<pre><code># curl localhost:8080
+&lt;html&gt;&lt;body&gt;&lt;h1&gt;It works!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
 <p>Here, we executed a <code>curl</code>{.inlineCode} command from the host system,
 and it worked&mdash;the <code>httpd</code>{.inlineCode} process running in the
 container just replied to us.</p>
@@ -1183,14 +1350,14 @@ host interfaces.[]{.sentence-end} Podman will run through the container
 image's metadata, looking for the exposed ports.[]{.sentence-end} These
 ports are usually defined in a Dockerfile or Containerfile with the
 <code>EXPOSE</code>{.inlineCode} instruction, as shown here:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>EXPOSE 80/tcp
-EXPOSE 80/udp</code></pre></div>
+<pre><code>EXPOSE 80/tcp
+EXPOSE 80/udp</code></pre>
 <p>With the previous keyword, we can instruct the container engine that
 will run the final container which network ports will be exposed and
 used by it.</p>
 <p>However, we can leverage an easy but insecure alternative, as shown in
 the next section.</p>
-<h2 id="h2_308" class="heading-2">Attaching the host network<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="h2_308" class="heading-2">Attaching the host network<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>To expose a container service to the []{#Chapter_12.xhtml#idx_a7ccce43
 .index-entry index-entry=&ldquo;host network:attaching&rdquo;}outside world, we can
 attach the whole host network to the running container.[]{.sentence-end}
@@ -1202,25 +1369,25 @@ secure services will open ports.</p>
 <p>As we anticipated, attaching the host network to a running container is
 quite simple.[]{.sentence-end} Using the right Podman option, we can
 easily get rid of any network isolation:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman run --network=host -dt docker.io/library/httpd
-deea584a393ea901cf61bf0e3a5490ad0dd5c347c9574bb6de489d7a7a7e0907</code></pre></div>
+<pre><code># podman run --network=host -dt docker.io/library/httpd
+deea584a393ea901cf61bf0e3a5490ad0dd5c347c9574bb6de489d7a7a7e0907</code></pre>
 <p>Here, we used the <code>--network</code>{.inlineCode} option while specifying the
 <code>host</code>{.inlineCode} value.[]{.sentence-end} This informs Podman that we
 want to let the container attach to the host network namespace.</p>
 <p>After running the previous command, we can check that the running
 container is bound to the host system's network interfaces since it can
 access all of them:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># netstat -nap|grep ::80
+<pre><code># netstat -nap|grep ::80
 tcp6     0    0 :::80     :::*   LISTEN  37304/httpd
 # curl localhost:80
-&lt;html&gt;&lt;body&gt;&lt;h1&gt;It works!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;</code></pre></div>
+&lt;html&gt;&lt;body&gt;&lt;h1&gt;It works!&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;</code></pre>
 <p>Here, executing a <code>curl</code>{.inlineCode} command from the host confirmed
 that the <code>httpd</code>{.inlineCode} process inside the container replied
 []{#Chapter_12.xhtml#idx_3fb5d6ff .index-entry
 index-entry=&ldquo;host network:attaching&rdquo;}successfully.</p>
 <p>Let's also test the opposite case; let's connect to the container and
 check the network details:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># podman exec -ti deea584a393e /bin/bash
+<pre><code># podman exec -ti deea584a393e /bin/bash
 
 root@localhost:/usr/local/apache2# apt-get update
 ...
@@ -1249,14 +1416,14 @@ tcp        0      0 127.0.0.53:53           0.0.0.0:*               LISTEN      
 tcp        0      0 192.168.122.175:57518   151.101.194.132:80      TIME_WAIT   -                  
 tcp        0      0 192.168.122.175:57520   151.101.194.132:80      TIME_WAIT   -                  
 tcp        0     36 192.168.122.175:22      192.168.122.1:50736     ESTABLISHED -                  
-tcp6       0      0 :::5355                 :::*                    LISTEN      -   </code></pre></div>
+tcp6       0      0 :::5355                 :::*                    LISTEN      -   </code></pre>
 <p>As you can see, even[]{#Chapter_12.xhtml#idx_94dff9f5 .index-entry
 index-entry=&ldquo;host network:attaching&rdquo;} from the inside, we can see the
 host network and any running services and network ports.</p>
 <p>The process of exposing containers outside the underlying host does not
 stop here.[]{.sentence-end} In the next section, we'll learn how to
 complete this job.</p>
-<h2 id="h2_309" class="heading-2">Host firewall configuration<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<h2 id="h2_309" class="heading-2">Host firewall configuration<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>Whether we choose to leverage []{#Chapter_12.xhtml#idx_e71fb5bb
 .index-entry index-entry=&ldquo;host firewall configuration&rdquo;}port publishing
 or attach the host network to the container, the process of exposing
@@ -1284,7 +1451,7 @@ restarting the firewall daemon each time a change is applied.</p>
 quite simple but should be performed with a bit of consciousness and
 attention: opening a network port to the outside world should always be
 done carefully.</p>
-<h1 id="h1_310" class="heading-1">Rootless container network behavior<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h1 id="h1_310" class="heading-1">Rootless container network behavior<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
 <p>As we saw in the previous sections, Podman
 []{#Chapter_12.xhtml#idx_fae9bede .index-entry
 index-entry=&ldquo;rootless container network:behavior&rdquo;}relies on Netavark for
@@ -1366,7 +1533,7 @@ index-entry=&ldquo;network address translation (NAT)&rdquo;} kind of <strong>net
 <strong>address</strong> <strong>translation</strong> (<strong>NAT</strong>), which improves performance.</p>
 <p>The following example demonstrates the network behavior of a rootless
 <code>busybox</code>{.inlineCode} container:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ podman run -i busybox sh -c &#39;ip addr show&#39;
+<pre><code>$ podman run -i busybox sh -c &#39;ip addr show&#39;
 1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -1378,12 +1545,12 @@ index-entry=&ldquo;network address translation (NAT)&rdquo;} kind of <strong>net
     inet 192.168.122.94/24 brd 192.168.122.255 scope global noprefixroute eth0
        valid_lft forever preferred_lft forever
     inet6 fe80::9836:edff:fe16:4d11/64 scope link tentative
-       valid_lft forever preferred_lft forever</code></pre></div>
+       valid_lft forever preferred_lft forever</code></pre>
 <p>To demonstrate that the []{#Chapter_12.xhtml#idx_3294fc48 .index-entry
 index-entry=&ldquo;rootless container network:behavior&rdquo;}container inherits the
 same IP address and interface name of the host, let's inspect the
 host's network configuration:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ ip addr show
+<pre><code>$ ip addr show
 1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
     inet 127.0.0.1/8 scope host lo
@@ -1396,7 +1563,7 @@ host's network configuration:</p>
     inet 192.168.122.94/24 brd 192.168.122.255 scope global dynamic noprefixroute eth0
        valid_lft 2786sec preferred_lft 2786sec
     inet6 fe80::e93b:f1db:1357:84fa/64 scope link noprefixroute
-       valid_lft forever preferred_lft forever</code></pre></div>
+       valid_lft forever preferred_lft forever</code></pre>
 <p>A common misconception is that rootless containers lack independent IP
 addresses.[]{.sentence-end} In reality, rootless containers do have
 unique IPs, but they exist within a private network namespace managed by
@@ -1426,25 +1593,25 @@ index-entry=&ldquo;rootless container network:behavior&rdquo;}network backend,
 let's quickly focus on the second scenario, where two Pods are attached
 to a rootless network.[]{.sentence-end} First, we need to create the
 network and attach a couple of test containers:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ podman network create rootless-net
+<pre><code>$ podman network create rootless-net
 $ podman run -d --net rootless-net --name endpoint1 --cap-add=net_admin,net_raw busybox /bin/sleep 10000
-$ podman run -d --net rootless-net --name endpoint2 --cap-add=net_admin,net_raw busybox /bin/sleep 10000</code></pre></div>
+$ podman run -d --net rootless-net --name endpoint2 --cap-add=net_admin,net_raw busybox /bin/sleep 10000</code></pre>
 <p>Let's try to ping the <code>endpoint2</code>{.inlineCode} container from
 <code>endpoint1</code>{.inlineCode}:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ podman exec -it endpoint1 ping -c1 endpoint2
+<pre><code>$ podman exec -it endpoint1 ping -c1 endpoint2
 PING endpoint1 (10.89.2.5): 56 data bytes
 64 bytes from 10.89.2.5: seq=0 ttl=64 time=0.023 ms
 --- endpoint1 ping statistics ---
 1 packets transmitted, 1 packets received, 0% packet loss
-round-trip min/avg/max = 0.023/0.023/0.023 ms</code></pre></div>
+round-trip min/avg/max = 0.023/0.023/0.023 ms</code></pre>
 <p>These two containers can communicate on the common network and have
 different IPv4 addresses.[]{.sentence-end} To prove this, we can inspect
 the contents of the <code>aardvark-dns</code>{.inlineCode} configuration for the
 rootless containers:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ cat /run/user/1000/containers/networks/aardvark-dns/rootless-net
+<pre><code>$ cat /run/user/1000/containers/networks/aardvark-dns/rootless-net
 10.89.2.1
 fe27f8d653384fc191d5c580d18d874d480a7e8ef74c2626ae21b118eedbf1e6 10.89.2.4  endpoint1,fe27f8d65338
-19a4307516ce1ece32ce58753e70da5e5abf9cf70feea7b981917ae399ef934d 10.89.2.5  endpoint2,19a4307516ce</code></pre></div>
+19a4307516ce1ece32ce58753e70da5e5abf9cf70feea7b981917ae399ef934d 10.89.2.5  endpoint2,19a4307516ce</code></pre>
 <p>To prove that rootless networking still follows standard Linux
 networking principles, we can peek inside the private network namespace
 that Podman manages for your user.[]{.sentence-end} This namespace
@@ -1461,10 +1628,10 @@ rootless namespace, safely tucked away from the rest of the system.</p>
 <p>To see these <em>invisible</em> interfaces, we must use the
 <code>podman unshare</code>{.inlineCode} command to enter the rootless network
 namespace:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ podman unshare --rootless-netns ip link | grep &#39;podman&#39;
+<pre><code>$ podman unshare --rootless-netns ip link | grep &#39;podman&#39;
 3: podman3: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000
 4: veth0@if2: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue master podman3 state UP mode DEFAULT group default qlen 1000
-5: veth1@if2: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue master podman3 state UP mode DEFAULT group default qlen 1000</code></pre></div>
+5: veth1@if2: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue master podman3 state UP mode DEFAULT group default qlen 1000</code></pre>
 <p>Another limitation of rootless containers is the <code>ping</code>{.inlineCode}
 command.[]{.sentence-end} Usually, on Linux distributions, standard
 non-root users lack the <code>CAP_NET_RAW</code>{.inlineCode} security
@@ -1473,7 +1640,7 @@ capability.[]{.sentence-end} This inhibits the execution of the
 of ICMP packets.[]{.sentence-end} If we want to use the
 <code>ping</code>{.inlineCode} command in a rootless container, we can enable the
 missing security capability through the <code>sysctl</code>{.inlineCode} command:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code># sysctl -w &#34;net.ipv4.ping_group_range=0 2000000&#34;</code></pre></div>
+<pre><code># sysctl -w &#34;net.ipv4.ping_group_range=0 2000000&#34;</code></pre>
 <p>Note that this could allow any process that will be executed by a user
 on these groups to send <code>ping</code>{.inlineCode} packets.</p>
 <p>Users running rootless []{#Chapter_12.xhtml#idx_d5cf0772 .index-entry
@@ -1483,13 +1650,13 @@ with the same network configuration of
 <code>slirp4netns</code>{.inlineCode}.[]{.sentence-end} For those use cases, it is
 possible to run a container with the following backward-compatible
 configuration:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ podman run \     --network=pasta:--ipv4-only,-a,10.0.2.0,-n,24,-g,10.0.2.2,--dns-forward,10.0.2.3,-m,1500,--no-ndp,--no-dhcpv6,--no-dhcp --rm -d busybox sleep 1000</code></pre></div>
+<pre><code>$ podman run \     --network=pasta:--ipv4-only,-a,10.0.2.0,-n,24,-g,10.0.2.2,--dns-forward,10.0.2.3,-m,1500,--no-ndp,--no-dhcpv6,--no-dhcp --rm -d busybox sleep 1000</code></pre>
 <p>By using <code>pasta</code>{.inlineCode}, users can customize the behavior of the
 container by tweaking various parameters.[]{.sentence-end} For example,
 it is possible to retain the default configuration while passing a
 custom MTU on the container interface, as in the following example:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ podman run --network=pasta:-m,1500 \
---rm -d busybox sleep 1000</code></pre></div>
+<pre><code>$ podman run --network=pasta:-m,1500 \
+--rm -d busybox sleep 1000</code></pre>
 <p>Also, port mapping works in a similar way to rootful
 containers.[]{.sentence-end} The biggest change is that we do not have
 permission to update the firewall, so it may be necessary to add
@@ -1497,13 +1664,13 @@ firewall rules to allow traffic through.[]{.sentence-end} The following
 example runs a minimal Python HTTP server and binds port
 <code>8000</code>{.inlineCode} in the container to port <code>8000</code>{.inlineCode} on the
 host:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ podman run -d --rm -p 8000:8000 \                    registry.access.redhat.com/ubi9/python-312 \
-python -m http.server</code></pre></div>
+<pre><code>$ podman run -d --rm -p 8000:8000 \                    registry.access.redhat.com/ubi9/python-312 \
+python -m http.server</code></pre>
 <p>This is how the <code>pasta</code>{.inlineCode} process created with the container
 maps the port:</p>
-<div class="programlisting snippet-con highlight actionbar-wrapper wrap-code" dir="auto"><pre tabindex="0"><code>$ ps aux | grep pasta
+<pre><code>$ ps aux | grep pasta
 packt  189281  0.0  0.0 206444 17132 ?        Ss   00:18   0:00 /usr/bin/pasta --config-net -t 8000-8000:8000-8000 --dns-forward 169.254.1.1 -u none -T none -U none --no-map-gw --quiet --netns /run/user/1000/netns/netns-fa625228-da6d-e87d-d62f-bee84d158d8a --map-guest-addr 169.254.1.2
-packt  189580  0.0  0.0 231248  2380 pts/3    S+   00:19   0:00 grep --color=auto pasta</code></pre></div>
+packt  189580  0.0  0.0 231248  2380 pts/3    S+   00:19   0:00 grep --color=auto pasta</code></pre>
 <p>The <code>-t</code>{.inlineCode} option[]{#Chapter_12.xhtml#idx_3b73830f
 .index-entry index-entry=&ldquo;rootless container network:behavior&rdquo;}
 configures the TCP port forwarding to the guest (in our case, the
@@ -1513,7 +1680,7 @@ the port publishing technique can only be used for ports above
 <code>1024</code>{.inlineCode}.[]{.sentence-end} This is because, on Linux
 operating systems, all the ports below <code>1024</code>{.inlineCode} are
 privileged and cannot be used by standard non-root users.</p>
-<h1 id="h1_311" class="heading-1">Summary<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h1 id="h1_311" class="heading-1">Summary<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
 <p>In this chapter, we learned how container network isolation can be
 leveraged to allow network segregation for each container that's
 running through network namespaces.[]{.sentence-end} These activities
@@ -1527,7 +1694,7 @@ of limitations we can expect while networking for rootless containers.</p>
 Docker and Podman.[]{.sentence-end} This will be useful for advanced
 users, but also for novice ones, to understand what we can expect by
 comparing these two container engines.</p>
-<h1 id="h1_312" class="heading-1">Further reading<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h1 id="h1_312" class="heading-1">Further reading<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
 <p>To learn more about the topics that were covered in this chapter, take a
 look at the following resources:</p>
 <ul>
@@ -1540,13 +1707,13 @@ look at the following resources:</p>
 <li>The <code>passt</code>{.inlineCode}/<code>pasta</code>{.inlineCode} project repository:
 <a href="https://passt.top/passt/about/" rel="external" target="_blank">[https://passt.top/passt/about/]{.url}</a>{style=&ldquo;text-decoration: none;&rdquo;}</li>
 </ul>
-<h1 id="h1_313" class="heading-1">Join us on Discord<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h1>
+<h1 id="h1_313" class="heading-1">Join us on Discord<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h1>
 <p>For discussions around the book and to connect with your peers, join us
 on Discord at
 <a href="https://packt.link/discordcloud" rel="external" target="_blank">[packt.link/discordcloud]{.url}</a>{style=&ldquo;text-decoration: none;&rdquo;}
 or scan the QR code below:</p>
-<p><a href="#R-image-4d1c39161c48e1803e222f3711185dca" class="lightbox-link"><img alt="Image" class="lazy lightbox figure-image" loading="lazy" src="images/B31467_12_1.png" style="height: auto;width: auto;"></a>
-<a href="javascript:history.back();" class="lightbox-back" id="R-image-4d1c39161c48e1803e222f3711185dca"><img alt="Image" class="lazy lightbox lightbox-image" loading="lazy" src="images/B31467_12_1.png"></a>{style=&ldquo;width:25%;&rdquo;}</p>
+<p><a href="#R-image-1471ccfce8edff1858db29a760091894" class="lightbox-link" id="R-image-1471ccfce8edff1858db29a760091894-link"><img alt="Image" class="lazy lightbox rounded figure-image" loading="lazy" src="images/B31467_12_1.png"></a>
+<span class="lightbox-back" id="R-image-1471ccfce8edff1858db29a760091894" role="dialog" aria-modal="true" aria-label="Image" tabindex="-1"><a href="#R-image-1471ccfce8edff1858db29a760091894-link" class="lightbox-close" aria-label="Close enlarged image"><img alt="Image" class="lazy lightbox rounded lightbox-image" loading="lazy" src="images/B31467_12_1.png"></a></span>{style=&ldquo;width:25%;&rdquo;}</p>
 <p>[]{#Chapter_13.xhtml}</p>
 <p>{.section .chapter-first}</p>
 
@@ -1556,192 +1723,7 @@ or scan the QR code below:</p>
         </div>
       </main>
     </div>
-    <aside id="R-sidebar" class="default-animation">
-      <div id="R-header-topbar" class="default-animation"></div>
-      <div id="R-header-wrapper" class="default-animation"><a href="https://linuxreader.com">
-  <img src="/images/linuxreader.svg" alt="Linux Reader" >
-</a>
-
-        <search><form action="/search/" method="get">
-          <div class="searchbox default-animation">
-            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
-            <label class="a11y-only" for="R-search-by">Search</label>
-            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
-            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
-          </div>
-        </form></search>
-      </div>
-      <div id="R-homelinks" class="default-animation">
-        <div class="R-menu-divider default-animation">
-          <hr class="padding default-animation">
-        </div>
-        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
-          <ul class="space collapsible-menu">
-          </ul>
-        </div>
-        <div class="R-menu-divider default-animation">
-          <hr class="padding default-animation">
-        </div>
-        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
-          <ul class="">
-          </ul>
-        </div>
-        <div class="R-menu-divider default-animation">
-          <hr class="padding default-animation">
-        </div>
-      </div>
-      <div id="R-content-wrapper" class="highlightable">
-        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
-          <ul class="space collapsible-menu">
-            <li class="" data-nav-id="/contact/"><a class="padding" href="/contact/"><i class='fas fa-fw fa-envelope'></i> Contact<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/booknotes/"><a class="padding" href="/booknotes/"><i class='fas fa-fw fa-book'></i> Book Notes<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/now/"><a class="padding" href="/now/"><i class='fas fa-fw fa-clock'></i> Now<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="https://github.com/linuxreader"><a class="padding" href="https://github.com/linuxreader" rel="external" target="_blank"><i class='fab fa-fw fa-github'></i> GitHub<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="https://linkedin.com/in/linuxreader/"><a class="padding" href="https://linkedin.com/in/linuxreader/" rel="external" target="_blank"><i class='fab fa-fw fa-linkedin'></i> LinkedIn<i class="fa-fw fas fa-check read-icon"></i></a></li>
-          </ul>
-        </div>
-        <div class="R-menu-divider default-animation">
-          <hr class="padding default-animation">
-        </div>
-        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
-          <div class="nav-title padding">Categories</div>
-          <ul class="enlarge morespace collapsible-menu">
-            <li class="" data-nav-id="/ansible/"><input type="checkbox" id="R-section-e5b911977d99c31c82b120cc3d2f2606" aria-controls="R-subsections-e5b911977d99c31c82b120cc3d2f2606"><label for="R-section-e5b911977d99c31c82b120cc3d2f2606"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Ansible</span></label><a class="padding default-animation" href="/ansible/"><i class="fa-solid fa-robot"></i> Ansible<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-e5b911977d99c31c82b120cc3d2f2606" class="collapsible-menu">
-            <li class="" data-nav-id="/ansible/ansible-navigator/"><a class="padding" href="/ansible/ansible-navigator/">Ansible Navigator Setup Guide<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/install-ansible-using-uv/"><a class="padding" href="/ansible/install-ansible-using-uv/">How to Install Ansible Using uv<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/adhoccommands/"><a class="padding" href="/ansible/adhoccommands/">Ad Hoc Ansible Commands<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/ansible-config/"><a class="padding" href="/ansible/ansible-config/">Ansible Configuration File<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/inventory/"><a class="padding" href="/ansible/inventory/">Ansible Inventory and Ansible.cfg<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/playbooks/"><a class="padding" href="/ansible/playbooks/">Ansible Playbooks<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/roles/"><a class="padding" href="/ansible/roles/">Ansible Roles<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/ansible-vault/"><a class="padding" href="/ansible/ansible-vault/">Ansible Vault<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/awx-minikube-install/"><a class="padding" href="/ansible/awx-minikube-install/">AWX MiniKube Install<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/boot-process/"><a class="padding" href="/ansible/boot-process/">Boot Process<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/deploying-files/"><a class="padding" href="/ansible/deploying-files/">Deploying files<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/encrypted-passwords/"><a class="padding" href="/ansible/encrypted-passwords/">Encrypted passwords<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/handlers/"><a class="padding" href="/ansible/handlers/">Handlers<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/hostname-patterns/"><a class="padding" href="/ansible/hostname-patterns/">Host Name Patterns<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/include-and-import-files/"><a class="padding" href="/ansible/include-and-import-files/">Including and importing Files<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/jinja2/"><a class="padding" href="/ansible/jinja2/">Jinja2 templates<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/user-and-groups/"><a class="padding" href="/ansible/user-and-groups/">Manage Users and Groups with Ansible<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/packages-repos-and-subscriptions/"><a class="padding" href="/ansible/packages-repos-and-subscriptions/">Managing Packages, Repositories, and Subscriptions with Ansible<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/storage-partitions-and-lvm/"><a class="padding" href="/ansible/storage-partitions-and-lvm/">Managing Partitions and LVM<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/services/"><a class="padding" href="/ansible/services/">Managing Services with Ansible<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/optimize-ansible-processing/"><a class="padding" href="/ansible/optimize-ansible-processing/">Optimizing Ansible Processing<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/selinux/"><a class="padding" href="/ansible/selinux/">SeLinux File Properties<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/ssh-connections/"><a class="padding" href="/ansible/ssh-connections/">SSH Connections<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/tags/"><a class="padding" href="/ansible/tags/">Using Ansible Tags<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/filters/"><a class="padding" href="/ansible/filters/">Using Filters in Ansible<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/loops-and-items/"><a class="padding" href="/ansible/loops-and-items/">Using Loops and Items<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/modules-for-troubleshooting/"><a class="padding" href="/ansible/modules-for-troubleshooting/">Using Modules for Troubleshooting and Testing<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/variables/"><a class="padding" href="/ansible/variables/">Using Variables In Ansible<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/ansible/when/"><a class="padding" href="/ansible/when/">Using when to Run Tasks Conditionally<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/bash/"><input type="checkbox" id="R-section-4b42c24c987a75657a389c72aa61a56d" aria-controls="R-subsections-4b42c24c987a75657a389c72aa61a56d"><label for="R-section-4b42c24c987a75657a389c72aa61a56d"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Bash</span></label><a class="padding default-animation" href="/bash/"><i class="fa-fw fas fa-code"></i> Bash<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-4b42c24c987a75657a389c72aa61a56d" class="collapsible-menu">
-            <li class="" data-nav-id="/bash/bash-shell/"><a class="padding" href="/bash/bash-shell/">Bash<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/bash/shell-scripting/"><a class="padding" href="/bash/shell-scripting/">Shell Scripting<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/boot/"><input type="checkbox" id="R-section-a53bfb333437907a8d5bdc636d15c75d" aria-controls="R-subsections-a53bfb333437907a8d5bdc636d15c75d"><label for="R-section-a53bfb333437907a8d5bdc636d15c75d"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Boot</span></label><a class="padding default-animation" href="/boot/"><i class="fa-solid fa-hourglass-start"></i> Boot<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-a53bfb333437907a8d5bdc636d15c75d" class="collapsible-menu">
-            <li class="" data-nav-id="/boot/boot-process-grub2-kernel/"><a class="padding" href="/boot/boot-process-grub2-kernel/">Boot Process, Grub2, and Kernel<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/boot/recover-root-password/"><a class="padding" href="/boot/recover-root-password/">How to recover the root password on RHEL based Linux<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/boot/sys-init-logging-and-tuning/"><a class="padding" href="/boot/sys-init-logging-and-tuning/">System Initialization, Message Logging, and System Tuning<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="parent " data-nav-id="/containers/"><input type="checkbox" id="R-section-98e55644e7defe4a283b28e510b18cf5" aria-controls="R-subsections-98e55644e7defe4a283b28e510b18cf5" checked><label for="R-section-98e55644e7defe4a283b28e510b18cf5"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Containers</span></label><a class="padding default-animation" href="/containers/"><i class="fa-solid fa-cubes"></i> Containers<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-98e55644e7defe4a283b28e510b18cf5" class="collapsible-menu">
-            <li class="" data-nav-id="/containers/automating-wordpress-containers/"><a class="padding" href="/containers/automating-wordpress-containers/">Automating Wordpress Containers with Ansible and Podman<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="active hidden " data-nav-id="/containers/containernetworking/"><a class="padding" href="/containers/containernetworking/"><i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/ansible-and-podman/"><a class="padding" href="/containers/ansible-and-podman/">Ansible and Podman<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/building-containers-with-containerfiles/"><a class="padding" href="/containers/building-containers-with-containerfiles/">Building Containers with Containerfiles<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/container-basics/"><a class="padding" href="/containers/container-basics/">Container Basics<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/container-registries/"><a class="padding" href="/containers/container-registries/">Container Registries<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/container-base-images/"><a class="padding" href="/containers/container-base-images/">Container Universal Base Images<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/intro-to-podman/"><a class="padding" href="/containers/intro-to-podman/">Containers<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/customizing-podman/"><a class="padding" href="/containers/customizing-podman/">Customizing Podman&#39;s Behavior<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/distrobox/"><a class="padding" href="/containers/distrobox/">Distrobox Basics<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/installing-podman/"><a class="padding" href="/containers/installing-podman/">Installing Podman<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/intro-to-containers/"><a class="padding" href="/containers/intro-to-containers/">Introduction to Containers<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/manage-trusted-image-registries/"><a class="padding" href="/containers/manage-trusted-image-registries/">Managing Trusted Image Registries<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/podman-links/"><a class="padding" href="/containers/podman-links/">Podman Links<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/podman-quadlets/"><a class="padding" href="/containers/podman-quadlets/">Podman Quadlets<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/podman-socket/"><a class="padding" href="/containers/podman-socket/">Podman Socket<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/containers/zot-container-image-registry-setup/"><a class="padding" href="/containers/zot-container-image-registry-setup/">Self Hosted Zot Container Registry<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/cyber-security/"><input type="checkbox" id="R-section-f95cf8cea1c115dd046e46a833f33dfa" aria-controls="R-subsections-f95cf8cea1c115dd046e46a833f33dfa"><label for="R-section-f95cf8cea1c115dd046e46a833f33dfa"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Cyber Security</span></label><a class="padding default-animation" href="/cyber-security/"><i class="fa-solid fa-user-secret"></i> Cyber Security<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-f95cf8cea1c115dd046e46a833f33dfa" class="collapsible-menu">
-            <li class="" data-nav-id="/cyber-security/security-enhanced-linux/"><a class="padding" href="/cyber-security/security-enhanced-linux/">Security Enhanced Linux<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/cyber-security/the-linux-firewall/"><a class="padding" href="/cyber-security/the-linux-firewall/">The Linux Firewall<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/cyber-security/the-secure-shell-service/"><a class="padding" href="/cyber-security/the-secure-shell-service/">The Secure Shell Service<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/desktop/"><input type="checkbox" id="R-section-e1fc414efb00462ad25041a21e45e696" aria-controls="R-subsections-e1fc414efb00462ad25041a21e45e696"><label for="R-section-e1fc414efb00462ad25041a21e45e696"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Desktop</span></label><a class="padding default-animation" href="/desktop/"><i class="fa-fw fas fa-computer"></i> Desktop<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-e1fc414efb00462ad25041a21e45e696" class="collapsible-menu">
-            <li class="" data-nav-id="/desktop/new-setup/"><a class="padding" href="/desktop/new-setup/">Configure Fedora Desktop using Ansible<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/desktop/my-fedora-setup/"><a class="padding" href="/desktop/my-fedora-setup/">My old Fedora Setup<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/desktop/silverblue/"><a class="padding" href="/desktop/silverblue/">Silverblue<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/files/"><input type="checkbox" id="R-section-31e56884d732922d4a0e407592968056" aria-controls="R-subsections-31e56884d732922d4a0e407592968056"><label for="R-section-31e56884d732922d4a0e407592968056"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Files</span></label><a class="padding default-animation" href="/files/"><i class="fa-solid fa-copy"></i> Files<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-31e56884d732922d4a0e407592968056" class="collapsible-menu">
-            <li class="" data-nav-id="/files/advanced-file-management/"><a class="padding" href="/files/advanced-file-management/">Advanced File Management<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/files/file-management/"><a class="padding" href="/files/file-management/">Basic File Managment<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/networking/"><input type="checkbox" id="R-section-d7c3359b808d40df139a3bb9f9073483" aria-controls="R-subsections-d7c3359b808d40df139a3bb9f9073483"><label for="R-section-d7c3359b808d40df139a3bb9f9073483"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Networking</span></label><a class="padding default-animation" href="/networking/"><i class="fa-fw fas fa-network-wired"></i> Networking<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-d7c3359b808d40df139a3bb9f9073483" class="collapsible-menu">
-            <li class="" data-nav-id="/networking/classfulipv4/"><a class="padding" href="/networking/classfulipv4/">Classful IPv4<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/networking/consoling_in_to_mx80_from_linux/"><a class="padding" href="/networking/consoling_in_to_mx80_from_linux/">Consoling in to MX80 from linux<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/networking/dns-and-time-syncronization/"><a class="padding" href="/networking/dns-and-time-syncronization/">DNS<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/networking/how-to-study-for-the-ccna-exam/"><a class="padding" href="/networking/how-to-study-for-the-ccna-exam/">How I Studied For CCNA<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/networking/juniper_cli_basics/"><a class="padding" href="/networking/juniper_cli_basics/">Juniper CLI Basics<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/networking/network-devices-and-connections/"><a class="padding" href="/networking/network-devices-and-connections/">Networking Devices and Connections<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/networking/networking-network-devices-and-network-connections/"><a class="padding" href="/networking/networking-network-devices-and-network-connections/">Networking Network Devices and Network Connections<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/networking/time-synchronization/"><a class="padding" href="/networking/time-synchronization/">Time Synchronization<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/networking/toggle_poe/"><a class="padding" href="/networking/toggle_poe/">Toggle PoE on a Juniper Switch<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/packages/"><input type="checkbox" id="R-section-bdf1e8ce92aa8ff6883c617f10480430" aria-controls="R-subsections-bdf1e8ce92aa8ff6883c617f10480430"><label for="R-section-bdf1e8ce92aa8ff6883c617f10480430"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Packages</span></label><a class="padding default-animation" href="/packages/"><i class="fa-solid fa-box-open"></i> Packages<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-bdf1e8ce92aa8ff6883c617f10480430" class="collapsible-menu">
-            <li class="" data-nav-id="/packages/advanced-package-management/"><a class="padding" href="/packages/advanced-package-management/">Advanced Package Management<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/packages/basic-package-management/"><a class="padding" href="/packages/basic-package-management/">Basic Package Management<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/packages/dnf-package-groups/"><a class="padding" href="/packages/dnf-package-groups/">DNF Package Groups<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/storage/"><input type="checkbox" id="R-section-28a53f7a259bc0e6bfd5bf73591250a9" aria-controls="R-subsections-28a53f7a259bc0e6bfd5bf73591250a9"><label for="R-section-28a53f7a259bc0e6bfd5bf73591250a9"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Storage</span></label><a class="padding default-animation" href="/storage/"><i class="fa-solid fa-hard-drive"></i> Storage<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-28a53f7a259bc0e6bfd5bf73591250a9" class="collapsible-menu">
-            <li class="" data-nav-id="/storage/autofs/"><a class="padding" href="/storage/autofs/">AutoFS<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/storage/local-filesystems-and-swap/"><a class="padding" href="/storage/local-filesystems-and-swap/">Local File Systems and Swap<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/storage/network-filesystem-nfs/"><a class="padding" href="/storage/network-filesystem-nfs/">Network File System (NFS)<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/storage/partitioning-mbr-gpt/"><a class="padding" href="/storage/partitioning-mbr-gpt/">Partitioning, MBR, and GPT<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/storage/rm-filesystem-from-partition/"><a class="padding" href="/storage/rm-filesystem-from-partition/">Remove a filesystem from a partition<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/storage/thin-provisioning/"><a class="padding" href="/storage/thin-provisioning/">Thin Provisioning and LVM<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/storage/virtual-data-optimizer-vdo/"><a class="padding" href="/storage/virtual-data-optimizer-vdo/">Virtual Data Optimizer (VDO)<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/system/"><input type="checkbox" id="R-section-0ea554b019cc5a3e6337c45b68b3a647" aria-controls="R-subsections-0ea554b019cc5a3e6337c45b68b3a647"><label for="R-section-0ea554b019cc5a3e6337c45b68b3a647"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu System</span></label><a class="padding default-animation" href="/system/"><i class="fa-solid fa-server"></i> System<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-0ea554b019cc5a3e6337c45b68b3a647" class="collapsible-menu">
-            <li class="" data-nav-id="/system/installation/"><a class="padding" href="/system/installation/">Installing RHEL Linux<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/system/interaction/"><a class="padding" href="/system/interaction/">Interaction<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/system/process-and-task-scheduling/"><a class="padding" href="/system/process-and-task-scheduling/">Process and Task Scheduling<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/tools/"><input type="checkbox" id="R-section-bf1399820dde3dd110e03ace4147ff86" aria-controls="R-subsections-bf1399820dde3dd110e03ace4147ff86"><label for="R-section-bf1399820dde3dd110e03ace4147ff86"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Tools</span></label><a class="padding default-animation" href="/tools/"><i class="fa-solid fa-screwdriver-wrench"></i> Tools<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-bf1399820dde3dd110e03ace4147ff86" class="collapsible-menu">
-            <li class="" data-nav-id="/tools/remove-formatting-from-highlights/"><a class="padding" href="/tools/remove-formatting-from-highlights/">How to Remove Formatting From Ebook Highlights With Vim<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/calibre-web-docker-nginx/"><a class="padding" href="/tools/calibre-web-docker-nginx/">Calibre Web with Docker and NGINX<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/you-need-to-learn-man-pages/"><a class="padding" href="/tools/you-need-to-learn-man-pages/">You Need to Learn Man Pages<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/proxmox-ha-proxy-setup/"><a class="padding" href="/tools/proxmox-ha-proxy-setup/">Proxmox PfSense HaProxy Setup<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/calibre-web-with-docker-and-nginx/"><a class="padding" href="/tools/calibre-web-with-docker-and-nginx/">Calibre Web with Docker and NGINX<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/how-to-build-a-website-with-hugo/"><a class="padding" href="/tools/how-to-build-a-website-with-hugo/">How to Build a website With Hugo<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/process-bookfusion-highlights/"><a class="padding" href="/tools/process-bookfusion-highlights/">How to Process Bookfusion Highlights with Vim<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/how-to-set-up-hugo-relearn-theme/"><a class="padding" href="/tools/how-to-set-up-hugo-relearn-theme/">How to Set Up Hugo Relearn Theme<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/learning-touch-typing/"><a class="padding" href="/tools/learning-touch-typing/">Learning Touch Typing<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/nextcloud-on-rhel-based-systems/"><a class="padding" href="/tools/nextcloud-on-rhel-based-systems/">Nextcloud on RHEL Based Systems<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/setting-up-a-self-hosted-nextcloud-server/"><a class="padding" href="/tools/setting-up-a-self-hosted-nextcloud-server/">Self hosting a Nextcloud Server<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/tools/vimguide/"><a class="padding" href="/tools/vimguide/">Vim Guide<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/virtualization/"><input type="checkbox" id="R-section-da8ee4406de37987b502b79e5b0a9d1c" aria-controls="R-subsections-da8ee4406de37987b502b79e5b0a9d1c"><label for="R-section-da8ee4406de37987b502b79e5b0a9d1c"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Virtualization</span></label><a class="padding default-animation" href="/virtualization/"><i class="fa-solid fa-microchip"></i> Virtualization<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-da8ee4406de37987b502b79e5b0a9d1c" class="collapsible-menu">
-            <li class="" data-nav-id="/virtualization/automate-kvm-vms/"><a class="padding" href="/virtualization/automate-kvm-vms/">Using Libvirt and Ansible to Automate KVM Virtual Machine Deployments<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/virtualization/using-vagrant-on-linux/"><a class="padding" href="/virtualization/using-vagrant-on-linux/">Using Vagrant on Linux<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-            <li class="" data-nav-id="/users-and-groups/"><input type="checkbox" id="R-section-ea23e0c86f0adbd857ee01a4f4dd70e4" aria-controls="R-subsections-ea23e0c86f0adbd857ee01a4f4dd70e4"><label for="R-section-ea23e0c86f0adbd857ee01a4f4dd70e4"><i class="fa-fw fas fa-chevron-right"></i><span class="a11y-only">Submenu Users and Groups</span></label><a class="padding default-animation" href="/users-and-groups/"><i class="fa-solid fa-users"></i> Users and Groups<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-ea23e0c86f0adbd857ee01a4f4dd70e4" class="collapsible-menu">
-            <li class="" data-nav-id="/users-and-groups/advanced-user-management/"><a class="padding" href="/users-and-groups/advanced-user-management/">Advanced User Management<i class="fa-fw fas fa-check read-icon"></i></a></li>
-            <li class="" data-nav-id="/users-and-groups/basic-user-management/"><a class="padding" href="/users-and-groups/basic-user-management/">Basic User Management<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li>
-          </ul>
-        </div>
-        <div id="R-footer-margin" class="default-animation"></div>
-        <div class="R-menu-divider default-animation">
-          <hr class="padding default-animation">
-        </div>
-        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
-          <ul class="">
-            <li class="R-historyclearer">
-              <div class="padding menu-control">
-                <i class="fa-fw fas fa-history"></i>
-                <span>&nbsp;</span>
-                <div class="control-style">
-                  <button>Clear History</button>
-                </div>
-                <div class="clear"></div>
-              </div>
-            </li>
-          </ul>
-        </div>
-<div id="R-footer" class="default-animation"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
-      </div>
-    </aside>
-    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1794050433" defer></script>
-    <script src="/js/theme.min.js?1794050433" defer></script>
-    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+    <script src="/js/theme.min.21ed20f214d43dc278f09700c2da7c338ec71dfb9634f4ddf9fdf9e9ab116947.js" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false" aria-label="Notifications" popover="manual"></div>
   </body>
 </html>
