@@ -29,8 +29,10 @@ showDate: false
 [![](/images/nlmg.jpg?classes=inline,border&width=100px&lightbox=false)](https://amzn.to/43mbzYy)
 [![](/images/fotr.jpg?classes=inline,border&width=100px&lightbox=false)](https://amzn.to/4ycln5t)
 [![](/images/wubc.jpg?classes=inline,border&width=100px&lightbox=false)](https://amzn.to/4z2GuYy)
-[![](/images/ts.jpg?classes=inline,border&width=100px&lightbox=false)](https://amzn.to/4z2GuYy)
-[![](/images/tomats.jpg?classes=inline,border&width=100px&lightbox=false)](https://amzn.to/4z2GuYy)
+[![](/images/ts.jpg?classes=inline,border&width=100px&lightbox=false)](https://a.co/d/05Ys8I9D)
+[![](/images/tomats.jpg?classes=inline,border&width=100px&lightbox=false)](https://a.co/d/0cDPJiRI)
+[![](/images/eoe.jpg?classes=inline,border&width=100px&lightbox=false)](https://a.co/d/0hXsG3NU)
+[![](/images/slww.png?classes=inline,border&width=100px&lightbox=false)](https://a.co/d/06FPPafo)
 
 ## Writing
 

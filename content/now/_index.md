@@ -35,7 +35,8 @@ I am not tracking reps or sets at the moment. Pretty much cycling through each e
 My only workout equipment is gymnastics rings, a couple of 50lb [sandbags](https://link.amazon/B085ACX5v) filled with dirt, a foam roller, a jump rope, and some resistance bands. 
 
 ## What I am reading
-[![](/images/eoe.jpg?classes=inline,border&width=120px&lightbox=false)](https://link.amazon/B09XHfHaU)
+[![](/images/dk.png?classes=inline,border&width=120px&lightbox=false)](https://a.co/d/0hLyMmtr)
+[![](/images/maos.png?classes=inline,border&width=120px&lightbox=false)](https://a.co/d/0dm5QfuJ)
 
-Updated: 10/21/2026
+Updated: 11/01/2026
 
